@@ -97,7 +97,7 @@ test "mv block position rejects a projection that leaves the frame" {
 test "mv block position rejects a row that leaves its eight-unit band" {
   // maxOffsetHeight is 0, so a projected coordinate outside [base8, base8+8)
   // is refused even when it is still inside the frame.
-  let (_, y8, ok) = av1_mv_block_position(0, 0, 1 << 20, 0, -1, 16, 16)
+  let (_, _, ok) = av1_mv_block_position(0, 0, 1 << 20, 0, -1, 16, 16)
   assert_eq(ok, false)
 }
 

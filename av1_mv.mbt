@@ -24,6 +24,9 @@ let av1_mode_new_mv : Int = 16
 let av1_mode_nearest_nearest_mv : Int = 17
 
 ///|
+/// Part of the normative 13..24 mode enumeration even though this decoder never
+/// emits it, so the bitstream-visible numbering stays complete.
+#warnings("-unused_value")
 let av1_mode_near_near_mv : Int = 18
 
 ///|

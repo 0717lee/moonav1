@@ -1046,7 +1046,7 @@ fn av1_obmc_mask(length : Int) -> Array[Int] {
 /// the strip is clipped to the sample range, and then it is blended into the
 /// prediction the block already wrote into the plane.
 fn av1_obmc_overlap(
-  state : Av1IntraState,
+  _state : Av1IntraState,
   info : Av1InterInfo,
   target : Av1IntraPlane,
   plane : Int,
@@ -1746,7 +1746,7 @@ fn av1_inter_tile_block(
 /// is decided for each prediction and does not invalidate a legal frame.
 pub fn av1_inter_frame_supported(
   header : Av1FrameHeaderInfo,
-  sequence : Av1SequenceInfo,
+  _sequence : Av1SequenceInfo,
 ) -> Bool {
   // AV1 7.11.3.1 derives useWarp per prediction. Integer-motion frames and
   // legal global models failing the shear limits select ordinary MC; those

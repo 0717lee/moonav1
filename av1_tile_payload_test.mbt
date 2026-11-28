@@ -1,7 +1,7 @@
 ///|
 test "av1 tile payload helper preserves the legacy one-tile boundary" {
   let payload : Array[Byte] = [b'\x0A', b'\x05', b'\x7F']
-  let tiles = av1_extract_tile_payloads(payload, 1, 1, 0).unwrap()
+  let tiles = @moonav1.av1_extract_tile_payloads(payload, 1, 1, 0).unwrap()
   assert_eq(tiles.length(), 1)
   assert_eq(tiles[0].index, 0)
   assert_eq(tiles[0].row, 0)
@@ -19,7 +19,7 @@ test "av1 tile payload helper splits prefixed tiles row major" {
     b'\x01', b'\xA0', b'\xA1', b'\x00', b'\xB0', b'\x02', b'\xC0', b'\xC1', b'\xC2',
     b'\xD0',
   ]
-  let tiles = av1_extract_tile_payloads(payload, 2, 2, 1).unwrap()
+  let tiles = @moonav1.av1_extract_tile_payloads(payload, 2, 2, 1).unwrap()
   assert_eq(tiles.length(), 4)
   assert_eq((tiles[0].row, tiles[0].col, tiles[0].length), (0, 0, 2))
   assert_eq((tiles[1].row, tiles[1].col, tiles[1].length), (0, 1, 1))
@@ -30,14 +30,14 @@ test "av1 tile payload helper splits prefixed tiles row major" {
 
 ///|
 test "av1 tile payload helper rejects malformed size envelopes" {
-  assert_true(av1_extract_tile_payloads([b'\x01', b'\xAA'], 2, 1, 1) is None)
+  assert_true(@moonav1.av1_extract_tile_payloads([b'\x01', b'\xAA'], 2, 1, 1) is None)
   assert_true(
-    av1_extract_tile_payloads([b'\x02', b'\xAA', b'\xBB'], 2, 1, 1) is None,
+    @moonav1.av1_extract_tile_payloads([b'\x02', b'\xAA', b'\xBB'], 2, 1, 1) is None,
   )
-  assert_true(av1_extract_tile_payloads([b'\xAA'], 2, 1, 0) is None)
-  assert_true(av1_extract_tile_payloads([b'\xAA'], 0, 1, 1) is None)
-  assert_true(av1_extract_tile_payloads([], 1, 1, 0) is None)
-  assert_true(av1_extract_tile_payloads([b'\xAA'], 1, 1, 5) is None)
+  assert_true(@moonav1.av1_extract_tile_payloads([b'\xAA'], 2, 1, 0) is None)
+  assert_true(@moonav1.av1_extract_tile_payloads([b'\xAA'], 0, 1, 1) is None)
+  assert_true(@moonav1.av1_extract_tile_payloads([], 1, 1, 0) is None)
+  assert_true(@moonav1.av1_extract_tile_payloads([b'\xAA'], 1, 1, 5) is None)
 }
 
 ///|
@@ -52,13 +52,13 @@ test "av1 tile sizes use little endian for two through four bytes" {
       payload.push(b'\xA5')
     }
     payload.push(b'\x7C')
-    let tiles = av1_extract_tile_payloads(payload, 2, 1, prefix).unwrap()
+    let tiles = @moonav1.av1_extract_tile_payloads(payload, 2, 1, prefix).unwrap()
     assert_eq(tiles[0].length, 259)
     assert_eq(tiles[1].offset, prefix + 259)
     assert_eq(tiles[1].bytes, [b'\x7C'])
   }
   assert_true(
-    av1_extract_tile_payloads(
+    @moonav1.av1_extract_tile_payloads(
       [b'\xFF', b'\xFF', b'\xFF', b'\xFF', b'\x00'],
       2,
       1,

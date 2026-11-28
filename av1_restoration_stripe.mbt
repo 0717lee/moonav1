@@ -70,28 +70,6 @@ pub(all) struct Av1RestorationStripeStore {
 }
 
 ///|
-/// One stored boundary pair (two rows at upscaled width), or an empty
-/// array when the boundary is absent.
-fn av1_restoration_stripe_pair(
-  store : Av1RestorationStripeStore,
-  plane : Int,
-  stripe : Int,
-  above : Bool,
-) -> Array[Int] {
-  if plane < 0 || plane >= store.planes.length() {
-    return []
-  }
-  let info = store.planes[plane]
-  if stripe < 0 || stripe >= info.count {
-    return []
-  }
-  if above {
-    info.top[stripe]
-  } else {
-    info.bottom[stripe]
-  }
-}
-
 ///|
 /// Save the deblocked rows at every internal stripe boundary before
 /// CDEF runs. For each internal stripe top (k >= 1) save LF rows
@@ -234,55 +212,6 @@ fn av1_restoration_save_stripes(
 }
 
 ///|
-/// Contract check for a saved store: stripe counts match the
-/// normative bounds, every stored pair holds exactly two rows at the
-/// plane's upscaled width, internal boundaries are populated and
-/// outer boundaries are empty.
-fn av1_restoration_stripe_store_valid(
-  store : Av1RestorationStripeStore,
-) -> Bool {
-  if store.planes.length() == 0 {
-    return false
-  }
-  for info in store.planes {
-    if info.count <= 0 || info.width <= 0 || info.height <= 0 {
-      return false
-    }
-    if info.starts.length() != info.count ||
-      info.ends.length() != info.count ||
-      info.top.length() != info.count ||
-      info.bottom.length() != info.count {
-      return false
-    }
-    for k in 0..<info.count {
-      if info.starts[k] < 0 ||
-        info.ends[k] <= info.starts[k] ||
-        info.ends[k] > info.height {
-        return false
-      }
-      for pair in [info.top[k], info.bottom[k]] {
-        if pair.length() != 0 && pair.length() != 2 * info.width {
-          return false
-        }
-      }
-    }
-    if info.top[0].length() != 0 || info.bottom[info.count - 1].length() != 0 {
-      return false
-    }
-    for k in 1..<info.count {
-      if info.top[k].length() != 2 * info.width {
-        return false
-      }
-    }
-    for k in 0..<(info.count - 1) {
-      if info.bottom[k].length() != 2 * info.width {
-        return false
-      }
-    }
-  }
-  true
-}
-
 ///|
 /// Immutable view over the post-CDEF/upscaled frame plus the saved
 /// stripe rows. Samples resolve under the stripe rules: inside the

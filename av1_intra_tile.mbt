@@ -99,7 +99,6 @@ priv struct Av1IntraState {
   previous_seg_ids : Array[Int]
   seg_pred_flags : Array[Int]
   seg_pred_cdfs : Array[Array[Int]]
-  mut segment_id : Int
   /// The parsed `segmentation_params` of the frame being decoded; empty when
   /// the frame disabled segmentation.
   segmentation : Av1SegmentationParams
@@ -288,7 +287,6 @@ fn av1_intra_state(
     previous_seg_ids,
     seg_pred_flags: Array::make(width / 4 * (height / 4), 0),
     seg_pred_cdfs: Array::makei(3, _ => [16384, 32768, 0]),
-    segment_id: 0,
     segmentation: match segmentation {
       Some(params) => params
       None => av1_segmentation_empty()
@@ -577,26 +575,26 @@ fn av1_read_segment_id(
 ///|
 /// `neg_deinterleave` (AV1 §5.11.16 / libdav1d `decode.c`): undo the encoder's
 /// zig-zag folding of a segment id difference around the predicted id.
-fn av1_seg_neg_deinterleave(diff : Int, ref : Int, max : Int) -> Int {
-  if ref == 0 {
+fn av1_seg_neg_deinterleave(diff : Int, pred : Int, max : Int) -> Int {
+  if pred == 0 {
     diff
-  } else if ref >= max - 1 {
+  } else if pred >= max - 1 {
     max - diff - 1
-  } else if 2 * ref < max {
-    if diff <= 2 * ref {
+  } else if 2 * pred < max {
+    if diff <= 2 * pred {
       if (diff & 1) != 0 {
-        ref + ((diff + 1) >> 1)
+        pred + ((diff + 1) >> 1)
       } else {
-        ref - (diff >> 1)
+        pred - (diff >> 1)
       }
     } else {
       diff
     }
-  } else if diff <= 2 * (max - ref - 1) {
+  } else if diff <= 2 * (max - pred - 1) {
     if (diff & 1) != 0 {
-      ref + ((diff + 1) >> 1)
+      pred + ((diff + 1) >> 1)
     } else {
-      ref - (diff >> 1)
+      pred - (diff >> 1)
     }
   } else {
     max - (diff + 1)
@@ -622,7 +620,6 @@ fn av1_seg_apply_block(
   height4 : Int,
   seg_id : Int,
 ) -> Unit {
-  state.segment_id = if seg_id < 0 { 0 } else { seg_id }
   if state.delta_lf_present {
     for row in mi_row..<(mi_row + height4) {
       for col in mi_col..<(mi_col + width4) {

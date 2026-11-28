@@ -185,16 +185,3 @@ fn av1_loop_filter_level_clip(level : Int) -> Int {
 }
 
 ///|
-/// Effective strength for a pure-intra, segment-zero, no-delta-LF frame.
-/// Y gates both directions together; U and V each gate their own base level.
-/// Mode deltas apply to inter blocks only and therefore do not enter this sum.
-fn av1_loop_filter_intra_level(
-  config : Av1LoopFilterConfig,
-  plane : Int,
-  direction : Int,
-) -> Int? {
-  if plane < 0 || plane > 2 || direction < 0 || direction > 1 {
-    return None
-  }
-  av1_loop_filter_edge_level(config, plane, direction, av1_intra_frame, 0)
-}

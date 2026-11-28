@@ -3,11 +3,11 @@
 /// streams below: Y=504/2016/64, with neutral U/V. The old RGB=130 expectations
 /// came from applying a 64x64 DCT to ONLY_4X4 syntax and were incorrect.
 fn av1_lossless_reference_constant(
-  image : Image,
+  image : @moonav1.Image,
   bit_depth : Int,
   luma : Int,
 ) -> Unit raise {
-  let expected = av1_yuv420_highbd_to_rgba(
+  let expected = @moonav1.av1_yuv420_highbd_to_rgba(
     64,
     64,
     Array::make(4096, luma),
@@ -31,7 +31,7 @@ test "10-bit qindex zero tile decodes" {
     b'\x08', b'\x32', b'\x0B', b'\x10', b'\x00', b'\x00', b'\x00', b'\x4B', b'\x18',
     b'\x0D', b'\xE4', b'\xBF', b'\xFF', b'\xA0',
   ]
-  let image = av1_decode(d).unwrap()
+  let image = @moonav1.av1_decode(d).unwrap()
   av1_lossless_reference_constant(image, 10, 504)
 }
 
@@ -43,7 +43,7 @@ test "12-bit qindex zero tile decodes" {
     b'\x61', b'\x32', b'\x0B', b'\x10', b'\x00', b'\x00', b'\x00', b'\x4B', b'\x17',
     b'\xDD', b'\x21', b'\x4B', b'\xFF', b'\xFA',
   ]
-  let image = av1_decode(d).unwrap()
+  let image = @moonav1.av1_decode(d).unwrap()
   av1_lossless_reference_constant(image, 12, 2016)
 }
 
@@ -55,7 +55,7 @@ test "10-bit lossless black frame reconstructs every 4x4 transform" {
     b'\x08', b'\x32', b'\x0C', b'\x10', b'\x00', b'\x00', b'\x00', b'\x4B', b'\x17',
     b'\xC0', b'\xF1', b'\xB4', b'\xCB', b'\xFF', b'\xFA',
   ]
-  av1_lossless_reference_constant(av1_decode(d).unwrap(), 10, 64)
+  av1_lossless_reference_constant(@moonav1.av1_decode(d).unwrap(), 10, 64)
 }
 
 ///|
@@ -69,6 +69,6 @@ test "12-bit AC residual stream reconstructs a varying image" {
     b'\x61', b'\x32', b'\x08', b'\x17', b'\x80', b'\x00', b'\x00', b'\x20', b'\x09',
     b'\x1C', b'\x30',
   ]
-  let image = av1_decode(d).unwrap()
+  let image = @moonav1.av1_decode(d).unwrap()
   assert_true(image.get_pixel(0, 0) != image.get_pixel(63, 63))
 }

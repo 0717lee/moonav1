@@ -26,7 +26,7 @@ fn main {
     } else {
       bytes.length()
     }
-    let batch = stream.feed(bytes[offset:end].to_array()).unwrap()
+    let batch = stream.feed(bytes[offset:end].to_owned()).unwrap()
     for item in batch.frames {
       if item.frame.planes[0].data != first.frame.planes[0].data {
         abort("chunked decoder changed native pixels")

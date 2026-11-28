@@ -82,12 +82,6 @@ pub(all) struct Av1QuantDeltas {
 }
 
 ///|
-/// All-zero deltas, used by streams that disable the tool and by the callers
-/// that predate it.
-fn av1_quant_deltas_zero() -> Av1QuantDeltas {
-  { y_dc: 0, u_dc: 0, u_ac: 0, v_dc: 0, v_ac: 0, }
-}
-
 ///|
 fn av1_quant_deltas_lossless(deltas : Av1QuantDeltas) -> Bool {
   deltas.y_dc == 0 &&

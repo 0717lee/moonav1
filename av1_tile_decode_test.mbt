@@ -1,9 +1,9 @@
 ///|
 test "av1 decodes a real all-zero DC tile to neutral gray" {
-  let sequence = av1_sequence_info([
+  let sequence = @moonav1.av1_sequence_info([
     b'\x0A', b'\x06', b'\x18', b'\x15', b'\x7F', b'\xFD', b'\xB0', b'\x08',
   ]).unwrap()
-  let header = av1_parse_stage1_frame(
+  let header = @moonav1.av1_parse_stage1_frame(
     [
       b'\x12', b'\xB0', b'\x00', b'\x00', b'\x40', b'\x00', b'\x00', b'\x00', b'\x2E',
     ],
@@ -11,7 +11,7 @@ test "av1 decodes a real all-zero DC tile to neutral gray" {
   ).unwrap()
   assert_eq((header.header_bytes, header.base_q_idx), (8, 43))
   let tile : Array[Byte] = [b'\x2E']
-  let image = av1_decode_dc_tile(64, 64, tile, 43).unwrap()
+  let image = @moonav1.av1_decode_dc_tile(64, 64, tile, 43).unwrap()
   assert_eq(image.get_pixel(0, 0), (b'\x82', b'\x82', b'\x82', b'\xFF'))
   assert_eq(image.get_pixel(63, 63), (b'\x82', b'\x82', b'\x82', b'\xFF'))
 }
@@ -23,7 +23,7 @@ test "av1 decodes the reference flat reduced-still stream end to end" {
     b'\x08', b'\x32', b'\x09', b'\x12', b'\xB0', b'\x00', b'\x00', b'\x40', b'\x00',
     b'\x00', b'\x00', b'\x2E',
   ]
-  let image = av1_decode(stream).unwrap()
+  let image = @moonav1.av1_decode(stream).unwrap()
   assert_eq(image.get_pixel(0, 0), (b'\x82', b'\x82', b'\x82', b'\xFF'))
   assert_eq(image.get_pixel(63, 63), (b'\x82', b'\x82', b'\x82', b'\xFF'))
 }
@@ -35,17 +35,17 @@ test "av1 decodes a single DC residual from the reference solid-Y stream" {
     b'\x08', b'\x32', b'\x0C', b'\x12', b'\x10', b'\x00', b'\x00', b'\x40', b'\x00',
     b'\x00', b'\x00', b'\x00', b'\xEB', b'\xCC', b'\xD7',
   ]
-  let image = av1_decode(stream).unwrap()
+  let image = @moonav1.av1_decode(stream).unwrap()
   assert_eq(image.get_pixel(0, 0), (b'\x62', b'\x62', b'\x62', b'\xFF'))
   assert_eq(image.get_pixel(63, 63), (b'\x62', b'\x62', b'\x62', b'\xFF'))
 }
 
 ///|
 test "reference single-DC residual envelope is parsed" {
-  let sequence = av1_sequence_info([
+  let sequence = @moonav1.av1_sequence_info([
     b'\x0A', b'\x06', b'\x18', b'\x15', b'\x7F', b'\xFD', b'\xB0', b'\x08',
   ]).unwrap()
-  let header = av1_parse_stage1_frame(
+  let header = @moonav1.av1_parse_stage1_frame(
     [
       b'\x12', b'\x10', b'\x00', b'\x00', b'\x40', b'\x00', b'\x00', b'\x00', b'\x00',
       b'\xEB', b'\xCC', b'\xD7',
@@ -60,7 +60,7 @@ test "reference single-DC residual envelope is parsed" {
 test "av1 decodes a 32x32 neutral tile" {
   // Crafted with scripts/craft_av1_fixture.py (LARGEST tx mode, all-skip,
   // uv_mode read from the CFL-allowed table used for 32x32 blocks).
-  let image = av1_decode_dc_tile(
+  let image = @moonav1.av1_decode_dc_tile(
     32,
     32,
     [b'\x14', b'\x80'],
@@ -76,7 +76,7 @@ test "av1 dc tile applies full-range conversion to a single DC residual" {
   // The reference residual stream reconstructs Y=100 with neutral chroma.
   // Full-range conversion therefore keeps the luma value at RGB=100,
   // whereas the limited-range path maps it to the nearby studio-range value.
-  let image = av1_decode_dc_tile(
+  let image = @moonav1.av1_decode_dc_tile(
     64,
     64,
     [b'\x00', b'\xEB', b'\xCC', b'\xD7'],
@@ -88,11 +88,11 @@ test "av1 dc tile applies full-range conversion to a single DC residual" {
 
 ///|
 test "av1 tile rejects invalid dimensions empty payload and quantizer" {
-  assert_true(av1_decode_dc_tile(0, 16, [b'\x2E'], 43) is None)
-  assert_true(av1_decode_dc_tile(32, -1, [b'\x2E'], 43) is None)
-  assert_true(av1_decode_dc_tile(32, 32, [], 43) is None)
+  assert_true(@moonav1.av1_decode_dc_tile(0, 16, [b'\x2E'], 43) is None)
+  assert_true(@moonav1.av1_decode_dc_tile(32, -1, [b'\x2E'], 43) is None)
+  assert_true(@moonav1.av1_decode_dc_tile(32, 32, [], 43) is None)
   // qindex zero is valid for lossless/high-bit-depth constant tiles.
-  assert_true(av1_decode_dc_tile(32, 32, [b'\x2B', b'\xC1'], 256) is None)
+  assert_true(@moonav1.av1_decode_dc_tile(32, 32, [b'\x2B', b'\xC1'], 256) is None)
 }
 
 ///|
@@ -102,19 +102,19 @@ test "external use128 neutral fixture" {
     b'\x08', b'\x32', b'\x06', b'\x17', b'\x80', b'\x00', b'\x00', b'\x40', b'\x2E',
   ]
   assert_true(
-    av1_parse_stage1_frame(
+    @moonav1.av1_parse_stage1_frame(
       [b'\x17', b'\x80', b'\x00', b'\x00', b'\x40', b'\x2E'],
-      av1_sequence_info(stream).unwrap(),
+      @moonav1.av1_sequence_info(stream).unwrap(),
     )
     is Some(_),
   )
-  let image = av1_decode(stream).unwrap()
+  let image = @moonav1.av1_decode(stream).unwrap()
   assert_eq(image.get_pixel(0, 0), (b'\x82', b'\x82', b'\x82', b'\xFF'))
 }
 
 ///|
 test "highbd tile path normalizes a neutral 10-bit frame" {
-  let image = av1_decode_dc_tile(
+  let image = @moonav1.av1_decode_dc_tile(
     64,
     64,
     [b'\x2E'],
@@ -127,7 +127,7 @@ test "highbd tile path normalizes a neutral 10-bit frame" {
 
 ///|
 test "tile group decoder stitches two neutral 64x64 tiles" {
-  let image = av1_decode_tile_group(
+  let image = @moonav1.av1_decode_tile_group(
     128,
     64,
     2,
@@ -152,7 +152,7 @@ test "av1 decodes a 128x128 four-tile reduced-still fixture" {
     b'\x00', // Separate, byte-aligned tile-group flag and padding.
      b'\x00', b'\x2E', b'\x00', b'\x2E', b'\x00', b'\x2E', b'\x2E',
   ]
-  let image = av1_decode(stream).unwrap()
+  let image = @moonav1.av1_decode(stream).unwrap()
   assert_eq((image.width, image.height), (128, 128))
   assert_eq(image.get_pixel(0, 0), (b'\x82', b'\x82', b'\x82', b'\xFF'))
   assert_eq(image.get_pixel(63, 63), (b'\x82', b'\x82', b'\x82', b'\xFF'))
@@ -164,7 +164,7 @@ test "av1 decodes a 128x128 four-tile reduced-still fixture" {
 
 ///|
 test "tile group decoder stitches a 2x2 128x128 canvas" {
-  let image = av1_decode_tile_group(
+  let image = @moonav1.av1_decode_tile_group(
     128,
     128,
     2,

@@ -45,7 +45,7 @@ fn native_test_expand(rows : Array[String]) -> Array[Int] {
 
 ///|
 fn native_test_frame(
-  frame : Av1NativeFrame,
+  frame : @moonav1.Av1NativeFrame,
   reference : Array[Int],
   start : Int,
   width : Int,
@@ -203,7 +203,7 @@ test "native API raw mixed_yuv_8bit_q30" {
     "81820080810007800080007f007f007e007e007d007d00807c00017b007b00807a0083790081830080820080810003800080007f007f0080",
     "7e00057d007d007c007c007b007b00807a00837900",
   ])
-  let frame = av1_decode_native(input).unwrap()
+  let frame = @moonav1.av1_decode_native(input).unwrap()
   assert_eq(
     native_test_frame(frame, expected, 0, 64, 64, 8, true, true, mono=false),
     expected.length(),
@@ -426,7 +426,7 @@ test "native API raw mixed_yuv_10bit_q30" {
     "07020502040203020102ff01fd01fb01fa01f801f601f401f201f001ee01ec01eb01e901e801e701e501e501e40180e3011c0b020b020a02",
     "0a020902080207020602040203020102ff01fe01fc01fa01f801f601f401f201f001ee01ed01eb01e901e801e701e601e501e40180e301",
   ])
-  let frame = av1_decode_native(input).unwrap()
+  let frame = @moonav1.av1_decode_native(input).unwrap()
   assert_eq(
     native_test_frame(frame, expected, 0, 64, 64, 10, true, true, mono=false),
     expected.length(),
@@ -664,7 +664,7 @@ test "native API raw mixed_yuv_12bit_q30" {
     "0408fd07f507ee07e607de07d607cf07c707c007b907b207ac07a707a2079d079a0797079407930792073308320830082e082b0827082308",
     "1e08180812080c080508fe07f607ef07e707df07d707cf07c807c107ba07b307ad07a807a3079e079b079807950794079307",
   ])
-  let frame = av1_decode_native(input).unwrap()
+  let frame = @moonav1.av1_decode_native(input).unwrap()
   assert_eq(
     native_test_frame(frame, expected, 0, 64, 64, 12, true, true, mono=false),
     expected.length(),
@@ -831,16 +831,16 @@ test "native API raw mono_64x64_1tile_12bit_q30" {
     "17076907ab07d00708084808650875083208840728078307da077107ca06cb062f0772079e07cf070e081a0811080908e107ae075b070d07",
     "c306960681069b06cc06170756077a0709085e087e087a08620840081308dc07950748070407d806cf06d806f2060607",
   ])
-  let frame = av1_decode_native(input).unwrap()
+  let frame = @moonav1.av1_decode_native(input).unwrap()
   assert_eq(
     native_test_frame(frame, expected, 0, 64, 64, 12, true, true, mono=true),
     expected.length(),
   )
   assert_true(
-    av1_video_decode_temporal_unit_native(av1_video_decoder(), input) is None,
+    @moonav1.av1_video_decode_temporal_unit_native(@moonav1.av1_video_decoder(), input) is None,
   )
-  let video = av1_video_decode_temporal_unit_native(
-    av1_video_decoder(),
+  let video = @moonav1.av1_video_decode_temporal_unit_native(
+    @moonav1.av1_video_decoder(),
     input,
     allow_monochrome=true,
   ).unwrap()
@@ -1022,7 +1022,7 @@ test "native API raw constructed_size4_color12_odd_padding" {
     "030e8001a105d209030e8001a105d2098001a105d209030e8001a105d209030e8001a105d209030e8001a105d209030e0a030e8001a105d2",
     "09030e8001a105d209030e8001a105",
   ])
-  let frame = av1_decode_native(input).unwrap()
+  let frame = @moonav1.av1_decode_native(input).unwrap()
   assert_eq(
     native_test_frame(frame, expected, 0, 53, 51, 12, true, true, mono=false),
     expected.length(),
@@ -1954,7 +1954,7 @@ test "native API video combined_8bit_420_64x64" {
     "0052004f008800aa00bb00a8007b004f0037003200310031003b0055007d00a800c200cc00d400d700cd00b4008e006b0055004e004c004d",
     "004e0049004700470045004400",
   ])
-  let frames = av1_video_decode_temporal_unit_native(av1_video_decoder(), input).unwrap()
+  let frames = @moonav1.av1_video_decode_temporal_unit_native(@moonav1.av1_video_decoder(), input).unwrap()
   assert_eq(frames.length(), 4)
   let mut offset = 0
   for frame in frames {
@@ -2889,7 +2889,7 @@ test "native API video combined_10bit_420_64x64" {
     "8f02fe0188014a0118011301330142013e012d012e0143014801f7018202e502a802e6014101ea00bc00b300c2000b0191012102a5020803",
     "370358034e031e03c7023302b5016801250115012e0137012501fb00ea00f900ff00",
   ])
-  let frames = av1_video_decode_temporal_unit_native(av1_video_decoder(), input).unwrap()
+  let frames = @moonav1.av1_video_decode_temporal_unit_native(@moonav1.av1_video_decoder(), input).unwrap()
   assert_eq(frames.length(), 4)
   let mut offset = 0
   for frame in frames {
@@ -3823,7 +3823,7 @@ test "native API video combined_12bit_420_64x64" {
     "5608320a490b1a0a5c07bb044703060354036903b1032705ad074a0a160cdc0c110ded0c640c1e0b0409ef068205d304d204ed04ce04a904",
     "86043404bc037803",
   ])
-  let frames = av1_video_decode_temporal_unit_native(av1_video_decoder(), input).unwrap()
+  let frames = @moonav1.av1_video_decode_temporal_unit_native(@moonav1.av1_video_decoder(), input).unwrap()
   assert_eq(frames.length(), 4)
   let mut offset = 0
   for frame in frames {
@@ -5064,7 +5064,7 @@ test "native API video combined_10bit_422_64x64" {
     "cc02ac024b02c302f4028f02dd011e01b400cd00ed00000117012001410153014c01400137015a0178017f0192018b01700159013d012701",
     "3f01a40117028a02db02c102",
   ])
-  let frames = av1_video_decode_temporal_unit_native(av1_video_decoder(), input).unwrap()
+  let frames = @moonav1.av1_video_decode_temporal_unit_native(@moonav1.av1_video_decoder(), input).unwrap()
   assert_eq(frames.length(), 4)
   let mut offset = 0
   for frame in frames {
@@ -6905,7 +6905,7 @@ test "native API video combined_10bit_444_64x64" {
     "029502de02ed02f202e502e102fb0202030c03f1028502ff018b012e01f700d200c300090171012e02bd02190325030703e902a5023402cc",
     "015b01190125014d0171018801c601",
   ])
-  let frames = av1_video_decode_temporal_unit_native(av1_video_decoder(), input).unwrap()
+  let frames = @moonav1.av1_video_decode_temporal_unit_native(@moonav1.av1_video_decoder(), input).unwrap()
   assert_eq(frames.length(), 4)
   let mut offset = 0
   for frame in frames {
@@ -7809,7 +7809,7 @@ test "native API video sequence_inherit_12bit" {
     "090a500ae809370a010ac8091b0a230a1e0a3b0a0b0aec09050af909d109b309370a020a0f0aa909f1091b0ad009fc09430ad909470a300a",
     "050add09fb09",
   ])
-  let frames = av1_video_decode_temporal_unit_native(av1_video_decoder(), input).unwrap()
+  let frames = @moonav1.av1_video_decode_temporal_unit_native(@moonav1.av1_video_decoder(), input).unwrap()
   assert_eq(frames.length(), 4)
   let mut offset = 0
   for frame in frames {
@@ -8492,7 +8492,7 @@ test "native API video spatial_layer_presentation" {
     "7c007d007d007b0079007a007b007a007b007b007c007d007b007a007a007b007c007d007d007b0079007a007b007a007b007b007c007d00",
     "7b007a007a007b007c007d007d007b0079007a007b007a007b007b007c007d007b007a007a007b007c007d007d007b0079007a00007b00",
   ])
-  let frames = av1_video_decode_temporal_unit_native(av1_video_decoder(), input).unwrap()
+  let frames = @moonav1.av1_video_decode_temporal_unit_native(@moonav1.av1_video_decoder(), input).unwrap()
   assert_eq(frames.length(), 3)
   let mut offset = 0
   for frame in frames {
@@ -9667,7 +9667,7 @@ test "native API AVIF nclx709_422_10bit_2x2_odd_crop" {
     "01070210021d022a02370240024d025a02670270027d028a029702a002ad02ba02c702d002dd02ea02f70200030d031a03270330033d034a",
     "0357033d024a02570260026d027a02870290029d02aa02b702c002cd02da02e702f002fd02",
   ])
-  let image = avif_decode_native(input).unwrap()
+  let image = @moonav1.avif_decode_native(input).unwrap()
   assert_eq(
     native_test_frame(
       image.color,
@@ -11596,7 +11596,7 @@ test "native API AVIF nclx709_444_12bit_2x2_odd_crop" {
     "03220453048404b504e604170548057905aa05db050c063d066e069f06c006f10622075307f508260957098809b909ea091b0a4c0a7d0aae",
     "0adf0a000b310b620b930bc40bf50b260c570c880cb90cea0c1b0d4c0d7d0dae0d08df0d0002310262029302c402f50226035703",
   ])
-  let image = avif_decode_native(input).unwrap()
+  let image = @moonav1.avif_decode_native(input).unwrap()
   assert_eq(
     native_test_frame(
       image.color,
@@ -11698,7 +11698,7 @@ test "native API AVIF static_matrix8_10bit" {
     "fe01f601e901d701bf01960298024401f601d901750274022401fa01da0107020102f701e701d101b601cc020402e801ce01af01a4023801",
     "e801ca01a70114020b02fe01eb01d201b4011802e201ca01ad018b01",
   ])
-  let image = avif_decode_native(input).unwrap()
+  let image = @moonav1.avif_decode_native(input).unwrap()
   assert_eq(
     native_test_frame(
       image.color,
@@ -11746,10 +11746,10 @@ test "native API AVIF static_matrix8_10bit" {
   alpha.planes[0].data[0] = -1
   assert_eq(image.color.planes[0].data[0], original)
   // A corrupt auxiliary payload must reject the whole native/RGBA image.
-  let descriptor = avif_alpha_item_descriptor(input).unwrap()
+  let descriptor = @moonav1.avif_alpha_item_descriptor(input).unwrap()
   input[descriptor.extents[0].offset] = 0xff
-  assert_true(avif_decode_native(input) is None)
-  assert_true(avif_decode_rgba(input) is None)
+  assert_true(@moonav1.avif_decode_native(input) is None)
+  assert_true(@moonav1.avif_decode_rgba(input) is None)
 }
 
 ///|
@@ -11827,7 +11827,7 @@ test "native API AVIF static_matrix0_12bit" {
     "5b056b068907b608f3093f0b990ce6020b00320052086909540239032e043105430664079508d409230b800c0f001d00470080006a091d02",
     "0503fc03020517063c076f08b109030b630c56002b0058009400df00",
   ])
-  let image = avif_decode_native(input).unwrap()
+  let image = @moonav1.avif_decode_native(input).unwrap()
   assert_eq(
     native_test_frame(
       image.color,
@@ -11875,10 +11875,10 @@ test "native API AVIF static_matrix0_12bit" {
   alpha.planes[0].data[0] = -1
   assert_eq(image.color.planes[0].data[0], original)
   // A corrupt auxiliary payload must reject the whole native/RGBA image.
-  let descriptor = avif_alpha_item_descriptor(input).unwrap()
+  let descriptor = @moonav1.avif_alpha_item_descriptor(input).unwrap()
   input[descriptor.extents[0].offset] = 0xff
-  assert_true(avif_decode_native(input) is None)
-  assert_true(avif_decode_rgba(input) is None)
+  assert_true(@moonav1.avif_decode_native(input) is None)
+  assert_true(@moonav1.avif_decode_rgba(input) is None)
 }
 
 ///|
@@ -11945,7 +11945,7 @@ test "native API AVIF static_matrix6_8bit_reversed_prem" {
     "71007e00780073007c0086008400480073008900970088005d007b006700630075006c007a0074007e00820086008200860084008e004400",
     "67005000700067007a006e008500a000bf00a1007c00800082008100",
   ])
-  let image = avif_decode_native(input).unwrap()
+  let image = @moonav1.avif_decode_native(input).unwrap()
   assert_eq(
     native_test_frame(
       image.color,
@@ -11993,10 +11993,10 @@ test "native API AVIF static_matrix6_8bit_reversed_prem" {
   alpha.planes[0].data[0] = -1
   assert_eq(image.color.planes[0].data[0], original)
   // A corrupt auxiliary payload must reject the whole native/RGBA image.
-  let descriptor = avif_alpha_item_descriptor(input).unwrap()
+  let descriptor = @moonav1.avif_alpha_item_descriptor(input).unwrap()
   input[descriptor.extents[0].offset] = 0xff
-  assert_true(avif_decode_native(input) is None)
-  assert_true(avif_decode_rgba(input) is None)
+  assert_true(@moonav1.avif_decode_native(input) is None)
+  assert_true(@moonav1.avif_decode_rgba(input) is None)
 }
 
 ///|
@@ -12564,7 +12564,7 @@ test "native API AVIF alpha_grid_grid_12bit" {
     "3307580778078e079c07a307a6072e072d075c07be071f081308a0072907170737075a077b079207a207a507a6071f1c071b073c07980707",
     "082f080308c4074f074f075607670781079d07ae07b4072e072d075c07be071f081308a0072907170737075a077b079207a207a507a607",
   ])
-  let image = avif_decode_native(input).unwrap()
+  let image = @moonav1.avif_decode_native(input).unwrap()
   assert_eq(
     native_test_frame(
       image.color,
@@ -12940,10 +12940,10 @@ test "native API AVIF alpha_grid_grid_12bit" {
   alpha.planes[0].data[0] = -1
   assert_eq(image.color.planes[0].data[0], original)
   // A corrupt auxiliary payload must reject the whole native/RGBA image.
-  let descriptor = avif_alpha_item_descriptor(input).unwrap()
+  let descriptor = @moonav1.avif_alpha_item_descriptor(input).unwrap()
   input[descriptor.extents[0].offset] = 0xff
-  assert_true(avif_decode_native(input) is None)
-  assert_true(avif_decode_rgba(input) is None)
+  assert_true(@moonav1.avif_decode_native(input) is None)
+  assert_true(@moonav1.avif_decode_rgba(input) is None)
 }
 
 ///|
@@ -13011,7 +13011,7 @@ test "native API AVIF nclx709_limited_444_10bit" {
     "d6016b02fc0291002601bb014c02e10276030b019c01c4025903ee0083011402a9023e03d3006401f9018e022303b4004901de0173029b00",
     "2c01c1015602eb027c031101a6013b02cc026103f6008b011c02b1024603",
   ])
-  let image = avif_decode_native(input).unwrap()
+  let image = @moonav1.avif_decode_native(input).unwrap()
   assert_eq(
     native_test_frame(
       image.color,
@@ -13715,8 +13715,8 @@ test "native API ownership hidden updates show-existing and mixed outputs" {
     "7c007d007d007b0079007a007b007a007b007b007c007d007b007a007a007b007c007d007d007b0079007a007b007a007b007b007c007d00",
     "7b007a007a007b007c007d007d007b0079007a007b007a007b007b007c007d007b007a007a007b007c007d007d007b0079007a00007b00",
   ])
-  let decoder = av1_video_decoder()
-  let first = av1_video_decode_temporal_unit_native(decoder, key).unwrap()[0]
+  let decoder = @moonav1.av1_video_decoder()
+  let first = @moonav1.av1_video_decode_temporal_unit_native(decoder, key).unwrap()[0]
   let next = native_test_frame(first, expected, 0, 64, 64, 8, true, true)
   for plane in first.planes {
     for i in 0..<plane.data.length() {
@@ -13724,25 +13724,25 @@ test "native API ownership hidden updates show-existing and mixed outputs" {
     }
   }
   assert_eq(
-    av1_video_decode_temporal_unit_native(decoder, hidden).unwrap().length(),
+    @moonav1.av1_video_decode_temporal_unit_native(decoder, hidden).unwrap().length(),
     0,
   )
-  let shown = av1_video_decode_temporal_unit_native(decoder, show).unwrap()[0]
+  let shown = @moonav1.av1_video_decode_temporal_unit_native(decoder, show).unwrap()[0]
   let end = native_test_frame(shown, expected, next, 64, 64, 8, true, true)
   for plane in shown.planes {
     for i in 0..<plane.data.length() {
       plane.data[i] = 0
     }
   }
-  let again = av1_video_decode_temporal_unit_native(decoder, show).unwrap()[0]
+  let again = @moonav1.av1_video_decode_temporal_unit_native(decoder, show).unwrap()[0]
   assert_eq(
     native_test_frame(again, expected, next, 64, 64, 8, true, true),
     end,
   )
-  let rgb = av1_video_decode_temporal_unit(decoder, inter).unwrap()[0]
-  let fresh = av1_video_decoder()
-  av1_video_decode_temporal_unit(fresh, key) |> ignore
-  let expected_rgb = av1_video_decode_temporal_unit(fresh, inter).unwrap()[0]
+  let rgb = @moonav1.av1_video_decode_temporal_unit(decoder, inter).unwrap()[0]
+  let fresh = @moonav1.av1_video_decoder()
+  @moonav1.av1_video_decode_temporal_unit(fresh, key) |> ignore
+  let expected_rgb = @moonav1.av1_video_decode_temporal_unit(fresh, inter).unwrap()[0]
   for i in 0..<rgb.data.length() {
     assert_eq(rgb.data[i], expected_rgb.data[i])
   }
@@ -13754,19 +13754,19 @@ test "native API ownership hidden updates show-existing and mixed outputs" {
 
 ///|
 test "native API rejects malformed input and distinguishes no presentation" {
-  assert_true(av1_decode_native([]) is None)
-  assert_true(avif_decode_native([]) is None)
-  assert_true(av1_decode_native([0x0a, 0x01, 0x18]) is None)
+  assert_true(@moonav1.av1_decode_native([]) is None)
+  assert_true(@moonav1.avif_decode_native([]) is None)
+  assert_true(@moonav1.av1_decode_native([0x0a, 0x01, 0x18]) is None)
   assert_true(
-    av1_video_decode_temporal_unit_native(av1_video_decoder(), [
+    @moonav1.av1_video_decode_temporal_unit_native(@moonav1.av1_video_decoder(), [
       0x1a, 0x01, 0x98,
     ])
     is None,
   )
   let sequence = native_test_bytes(["12000a0900000002afffb83601"])
-  assert_true(av1_decode_native(sequence) is None)
+  assert_true(@moonav1.av1_decode_native(sequence) is None)
   assert_eq(
-    av1_video_decode_temporal_unit_native(av1_video_decoder(), sequence)
+    @moonav1.av1_video_decode_temporal_unit_native(@moonav1.av1_video_decoder(), sequence)
     .unwrap()
     .length(),
     0,

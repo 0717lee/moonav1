@@ -364,10 +364,10 @@ test "cdef libaom Cartesian pixel reference 8-bit" {
             bit_depth,
             bit_depth * 101 + index,
           )
-          let params : Array[Av1CdefParams] = [
+          let params : Array[@moonav1.Av1CdefParams] = [
             { primary_strength, secondary_strength, damping, direction, },
           ]
-          let actual = av1_cdef_filter_plane(8, 8, input, params, bit_depth~).unwrap()
+          let actual = @moonav1.av1_cdef_filter_plane(8, 8, input, params, bit_depth~).unwrap()
           assert_eq(
             (index, actual),
             (index, cdef_reference_pixels(expected[index], bit_depth)),
@@ -651,10 +651,10 @@ test "cdef libaom Cartesian pixel reference 10-bit" {
             bit_depth,
             bit_depth * 101 + index,
           )
-          let params : Array[Av1CdefParams] = [
+          let params : Array[@moonav1.Av1CdefParams] = [
             { primary_strength, secondary_strength, damping, direction, },
           ]
-          let actual = av1_cdef_filter_plane(8, 8, input, params, bit_depth~).unwrap()
+          let actual = @moonav1.av1_cdef_filter_plane(8, 8, input, params, bit_depth~).unwrap()
           assert_eq(
             (index, actual),
             (index, cdef_reference_pixels(expected[index], bit_depth)),
@@ -938,10 +938,10 @@ test "cdef libaom Cartesian pixel reference 12-bit" {
             bit_depth,
             bit_depth * 101 + index,
           )
-          let params : Array[Av1CdefParams] = [
+          let params : Array[@moonav1.Av1CdefParams] = [
             { primary_strength, secondary_strength, damping, direction, },
           ]
-          let actual = av1_cdef_filter_plane(8, 8, input, params, bit_depth~).unwrap()
+          let actual = @moonav1.av1_cdef_filter_plane(8, 8, input, params, bit_depth~).unwrap()
           assert_eq(
             (index, actual),
             (index, cdef_reference_pixels(expected[index], bit_depth)),
@@ -956,30 +956,30 @@ test "cdef libaom Cartesian pixel reference 12-bit" {
 ///|
 test "cdef libaom border reference 8-bit 1x1" {
   let input = cdef_reference_input(1, 1, 8, 248)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 4, damping: 6, direction: 0, },
   ]
-  let actual = av1_cdef_filter_plane(1, 1, input, params, bit_depth=8).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(1, 1, input, params, bit_depth=8).unwrap()
   assert_eq(actual, cdef_reference_pixels("f7", 8))
 }
 
 ///|
 test "cdef libaom border reference 8-bit 3x5" {
   let input = cdef_reference_input(3, 5, 8, 249)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 4, damping: 6, direction: 1, },
   ]
-  let actual = av1_cdef_filter_plane(3, 5, input, params, bit_depth=8).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(3, 5, input, params, bit_depth=8).unwrap()
   assert_eq(actual, cdef_reference_pixels("8583868280867f7e867e898c8a8b8c", 8))
 }
 
 ///|
 test "cdef libaom border reference 8-bit 4x8" {
   let input = cdef_reference_input(4, 8, 8, 250)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 4, damping: 6, direction: 2, },
   ]
-  let actual = av1_cdef_filter_plane(4, 8, input, params, bit_depth=8).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(4, 8, input, params, bit_depth=8).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -991,10 +991,10 @@ test "cdef libaom border reference 8-bit 4x8" {
 ///|
 test "cdef libaom border reference 8-bit 8x4" {
   let input = cdef_reference_input(8, 4, 8, 251)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 4, damping: 6, direction: 3, },
   ]
-  let actual = av1_cdef_filter_plane(8, 4, input, params, bit_depth=8).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(8, 4, input, params, bit_depth=8).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -1006,13 +1006,13 @@ test "cdef libaom border reference 8-bit 8x4" {
 ///|
 test "cdef libaom border reference 8-bit 9x9" {
   let input = cdef_reference_input(9, 9, 8, 252)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 0, secondary_strength: 0, damping: 3, direction: 4, },
     { primary_strength: 15, secondary_strength: 1, damping: 4, direction: 7, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 2, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 5, },
   ]
-  let actual = av1_cdef_filter_plane(9, 9, input, params, bit_depth=8).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(9, 9, input, params, bit_depth=8).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -1025,13 +1025,13 @@ test "cdef libaom border reference 8-bit 9x9" {
 ///|
 test "cdef libaom border reference 8-bit 16x16" {
   let input = cdef_reference_input(16, 16, 8, 253)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 0, secondary_strength: 0, damping: 3, direction: 5, },
     { primary_strength: 15, secondary_strength: 1, damping: 4, direction: 0, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 3, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 6, },
   ]
-  let actual = av1_cdef_filter_plane(16, 16, input, params, bit_depth=8).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(16, 16, input, params, bit_depth=8).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -1044,7 +1044,7 @@ test "cdef libaom border reference 8-bit 16x16" {
 ///|
 test "cdef libaom border reference 8-bit 23x13" {
   let input = cdef_reference_input(23, 13, 8, 254)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 0, secondary_strength: 0, damping: 3, direction: 6, },
     { primary_strength: 15, secondary_strength: 1, damping: 4, direction: 1, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 4, },
@@ -1052,7 +1052,7 @@ test "cdef libaom border reference 8-bit 23x13" {
     { primary_strength: 8, secondary_strength: 0, damping: 3, direction: 2, },
     { primary_strength: 7, secondary_strength: 1, damping: 4, direction: 5, },
   ]
-  let actual = av1_cdef_filter_plane(23, 13, input, params, bit_depth=8).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(23, 13, input, params, bit_depth=8).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -1065,20 +1065,20 @@ test "cdef libaom border reference 8-bit 23x13" {
 ///|
 test "cdef libaom border reference 10-bit 1x1" {
   let input = cdef_reference_input(1, 1, 10, 310)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 4, damping: 6, direction: 0, },
   ]
-  let actual = av1_cdef_filter_plane(1, 1, input, params, bit_depth=10).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(1, 1, input, params, bit_depth=10).unwrap()
   assert_eq(actual, cdef_reference_pixels("012", 10))
 }
 
 ///|
 test "cdef libaom border reference 10-bit 3x5" {
   let input = cdef_reference_input(3, 5, 10, 311)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 4, damping: 6, direction: 1, },
   ]
-  let actual = av1_cdef_filter_plane(3, 5, input, params, bit_depth=10).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(3, 5, input, params, bit_depth=10).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels("3e43d83e73d73d13e33db3f13fd3fb3fd3fc3f93fa3fd", 10),
@@ -1088,10 +1088,10 @@ test "cdef libaom border reference 10-bit 3x5" {
 ///|
 test "cdef libaom border reference 10-bit 4x8" {
   let input = cdef_reference_input(4, 8, 10, 312)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 4, damping: 6, direction: 2, },
   ]
-  let actual = av1_cdef_filter_plane(4, 8, input, params, bit_depth=10).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(4, 8, input, params, bit_depth=10).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -1104,10 +1104,10 @@ test "cdef libaom border reference 10-bit 4x8" {
 ///|
 test "cdef libaom border reference 10-bit 8x4" {
   let input = cdef_reference_input(8, 4, 10, 313)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 4, damping: 6, direction: 3, },
   ]
-  let actual = av1_cdef_filter_plane(8, 4, input, params, bit_depth=10).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(8, 4, input, params, bit_depth=10).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -1120,13 +1120,13 @@ test "cdef libaom border reference 10-bit 8x4" {
 ///|
 test "cdef libaom border reference 10-bit 9x9" {
   let input = cdef_reference_input(9, 9, 10, 314)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 0, secondary_strength: 0, damping: 3, direction: 4, },
     { primary_strength: 15, secondary_strength: 1, damping: 4, direction: 7, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 2, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 5, },
   ]
-  let actual = av1_cdef_filter_plane(9, 9, input, params, bit_depth=10).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(9, 9, input, params, bit_depth=10).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -1139,13 +1139,13 @@ test "cdef libaom border reference 10-bit 9x9" {
 ///|
 test "cdef libaom border reference 10-bit 16x16" {
   let input = cdef_reference_input(16, 16, 10, 315)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 0, secondary_strength: 0, damping: 3, direction: 5, },
     { primary_strength: 15, secondary_strength: 1, damping: 4, direction: 0, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 3, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 6, },
   ]
-  let actual = av1_cdef_filter_plane(16, 16, input, params, bit_depth=10).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(16, 16, input, params, bit_depth=10).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -1158,7 +1158,7 @@ test "cdef libaom border reference 10-bit 16x16" {
 ///|
 test "cdef libaom border reference 10-bit 23x13" {
   let input = cdef_reference_input(23, 13, 10, 316)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 0, secondary_strength: 0, damping: 3, direction: 6, },
     { primary_strength: 15, secondary_strength: 1, damping: 4, direction: 1, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 4, },
@@ -1166,7 +1166,7 @@ test "cdef libaom border reference 10-bit 23x13" {
     { primary_strength: 8, secondary_strength: 0, damping: 3, direction: 2, },
     { primary_strength: 7, secondary_strength: 1, damping: 4, direction: 5, },
   ]
-  let actual = av1_cdef_filter_plane(23, 13, input, params, bit_depth=10).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(23, 13, input, params, bit_depth=10).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -1179,20 +1179,20 @@ test "cdef libaom border reference 10-bit 23x13" {
 ///|
 test "cdef libaom border reference 12-bit 1x1" {
   let input = cdef_reference_input(1, 1, 12, 372)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 4, damping: 6, direction: 0, },
   ]
-  let actual = av1_cdef_filter_plane(1, 1, input, params, bit_depth=12).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(1, 1, input, params, bit_depth=12).unwrap()
   assert_eq(actual, cdef_reference_pixels("784", 12))
 }
 
 ///|
 test "cdef libaom border reference 12-bit 3x5" {
   let input = cdef_reference_input(3, 5, 12, 373)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 4, damping: 6, direction: 1, },
   ]
-  let actual = av1_cdef_filter_plane(3, 5, input, params, bit_depth=12).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(3, 5, input, params, bit_depth=12).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels("06105007c07a0cc0b305e0bf0dc0d60d70c40b10bd0cd", 12),
@@ -1202,10 +1202,10 @@ test "cdef libaom border reference 12-bit 3x5" {
 ///|
 test "cdef libaom border reference 12-bit 4x8" {
   let input = cdef_reference_input(4, 8, 12, 374)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 4, damping: 6, direction: 2, },
   ]
-  let actual = av1_cdef_filter_plane(4, 8, input, params, bit_depth=12).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(4, 8, input, params, bit_depth=12).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -1218,10 +1218,10 @@ test "cdef libaom border reference 12-bit 4x8" {
 ///|
 test "cdef libaom border reference 12-bit 8x4" {
   let input = cdef_reference_input(8, 4, 12, 375)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 4, damping: 6, direction: 3, },
   ]
-  let actual = av1_cdef_filter_plane(8, 4, input, params, bit_depth=12).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(8, 4, input, params, bit_depth=12).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -1234,13 +1234,13 @@ test "cdef libaom border reference 12-bit 8x4" {
 ///|
 test "cdef libaom border reference 12-bit 9x9" {
   let input = cdef_reference_input(9, 9, 12, 376)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 0, secondary_strength: 0, damping: 3, direction: 4, },
     { primary_strength: 15, secondary_strength: 1, damping: 4, direction: 7, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 2, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 5, },
   ]
-  let actual = av1_cdef_filter_plane(9, 9, input, params, bit_depth=12).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(9, 9, input, params, bit_depth=12).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -1253,13 +1253,13 @@ test "cdef libaom border reference 12-bit 9x9" {
 ///|
 test "cdef libaom border reference 12-bit 16x16" {
   let input = cdef_reference_input(16, 16, 12, 377)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 0, secondary_strength: 0, damping: 3, direction: 5, },
     { primary_strength: 15, secondary_strength: 1, damping: 4, direction: 0, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 3, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 6, },
   ]
-  let actual = av1_cdef_filter_plane(16, 16, input, params, bit_depth=12).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(16, 16, input, params, bit_depth=12).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -1272,7 +1272,7 @@ test "cdef libaom border reference 12-bit 16x16" {
 ///|
 test "cdef libaom border reference 12-bit 23x13" {
   let input = cdef_reference_input(23, 13, 12, 378)
-  let params : Array[Av1CdefParams] = [
+  let params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 0, secondary_strength: 0, damping: 3, direction: 6, },
     { primary_strength: 15, secondary_strength: 1, damping: 4, direction: 1, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 4, },
@@ -1280,7 +1280,7 @@ test "cdef libaom border reference 12-bit 23x13" {
     { primary_strength: 8, secondary_strength: 0, damping: 3, direction: 2, },
     { primary_strength: 7, secondary_strength: 1, damping: 4, direction: 5, },
   ]
-  let actual = av1_cdef_filter_plane(23, 13, input, params, bit_depth=12).unwrap()
+  let actual = @moonav1.av1_cdef_filter_plane(23, 13, input, params, bit_depth=12).unwrap()
   assert_eq(
     actual,
     cdef_reference_pixels(
@@ -1295,19 +1295,19 @@ test "cdef libaom YUV420 reference 8-bit direction 0" {
   let y = cdef_reference_input(16, 16, 8, 136)
   let u = cdef_reference_input(8, 8, 8, 137)
   let v = cdef_reference_input(8, 8, 8, 138)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 0, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 1, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 2, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 3, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 0, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 2, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 4, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 6, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     16,
     16,
     y,
@@ -1345,19 +1345,19 @@ test "cdef libaom YUV420 reference 8-bit direction 1" {
   let y = cdef_reference_input(13, 11, 8, 139)
   let u = cdef_reference_input(7, 6, 8, 140)
   let v = cdef_reference_input(7, 6, 8, 141)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 1, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 2, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 3, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 4, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 1, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 3, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 5, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 7, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     13,
     11,
     y,
@@ -1395,19 +1395,19 @@ test "cdef libaom YUV420 reference 8-bit direction 2" {
   let y = cdef_reference_input(16, 16, 8, 142)
   let u = cdef_reference_input(8, 8, 8, 143)
   let v = cdef_reference_input(8, 8, 8, 144)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 2, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 3, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 4, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 5, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 2, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 4, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 6, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 0, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     16,
     16,
     y,
@@ -1445,19 +1445,19 @@ test "cdef libaom YUV420 reference 8-bit direction 3" {
   let y = cdef_reference_input(13, 11, 8, 145)
   let u = cdef_reference_input(7, 6, 8, 146)
   let v = cdef_reference_input(7, 6, 8, 147)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 3, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 4, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 5, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 6, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 3, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 5, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 7, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 1, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     13,
     11,
     y,
@@ -1495,19 +1495,19 @@ test "cdef libaom YUV420 reference 8-bit direction 4" {
   let y = cdef_reference_input(16, 16, 8, 148)
   let u = cdef_reference_input(8, 8, 8, 149)
   let v = cdef_reference_input(8, 8, 8, 150)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 4, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 5, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 6, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 7, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 4, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 6, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 0, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 2, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     16,
     16,
     y,
@@ -1545,19 +1545,19 @@ test "cdef libaom YUV420 reference 8-bit direction 5" {
   let y = cdef_reference_input(13, 11, 8, 151)
   let u = cdef_reference_input(7, 6, 8, 152)
   let v = cdef_reference_input(7, 6, 8, 153)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 5, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 6, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 7, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 0, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 5, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 7, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 1, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 3, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     13,
     11,
     y,
@@ -1595,19 +1595,19 @@ test "cdef libaom YUV420 reference 8-bit direction 6" {
   let y = cdef_reference_input(16, 16, 8, 154)
   let u = cdef_reference_input(8, 8, 8, 155)
   let v = cdef_reference_input(8, 8, 8, 156)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 6, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 7, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 0, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 1, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 6, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 0, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 2, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 4, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     16,
     16,
     y,
@@ -1645,19 +1645,19 @@ test "cdef libaom YUV420 reference 8-bit direction 7" {
   let y = cdef_reference_input(13, 11, 8, 157)
   let u = cdef_reference_input(7, 6, 8, 158)
   let v = cdef_reference_input(7, 6, 8, 159)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 7, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 0, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 1, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 2, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 7, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 1, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 3, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 5, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     13,
     11,
     y,
@@ -1695,19 +1695,19 @@ test "cdef libaom YUV420 reference 10-bit direction 0" {
   let y = cdef_reference_input(16, 16, 10, 170)
   let u = cdef_reference_input(8, 8, 10, 171)
   let v = cdef_reference_input(8, 8, 10, 172)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 0, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 1, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 2, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 3, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 0, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 2, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 4, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 6, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     16,
     16,
     y,
@@ -1745,19 +1745,19 @@ test "cdef libaom YUV420 reference 10-bit direction 1" {
   let y = cdef_reference_input(13, 11, 10, 173)
   let u = cdef_reference_input(7, 6, 10, 174)
   let v = cdef_reference_input(7, 6, 10, 175)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 1, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 2, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 3, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 4, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 1, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 3, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 5, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 7, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     13,
     11,
     y,
@@ -1795,19 +1795,19 @@ test "cdef libaom YUV420 reference 10-bit direction 2" {
   let y = cdef_reference_input(16, 16, 10, 176)
   let u = cdef_reference_input(8, 8, 10, 177)
   let v = cdef_reference_input(8, 8, 10, 178)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 2, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 3, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 4, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 5, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 2, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 4, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 6, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 0, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     16,
     16,
     y,
@@ -1845,19 +1845,19 @@ test "cdef libaom YUV420 reference 10-bit direction 3" {
   let y = cdef_reference_input(13, 11, 10, 179)
   let u = cdef_reference_input(7, 6, 10, 180)
   let v = cdef_reference_input(7, 6, 10, 181)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 3, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 4, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 5, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 6, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 3, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 5, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 7, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 1, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     13,
     11,
     y,
@@ -1895,19 +1895,19 @@ test "cdef libaom YUV420 reference 10-bit direction 4" {
   let y = cdef_reference_input(16, 16, 10, 182)
   let u = cdef_reference_input(8, 8, 10, 183)
   let v = cdef_reference_input(8, 8, 10, 184)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 4, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 5, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 6, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 7, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 4, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 6, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 0, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 2, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     16,
     16,
     y,
@@ -1945,19 +1945,19 @@ test "cdef libaom YUV420 reference 10-bit direction 5" {
   let y = cdef_reference_input(13, 11, 10, 185)
   let u = cdef_reference_input(7, 6, 10, 186)
   let v = cdef_reference_input(7, 6, 10, 187)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 5, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 6, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 7, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 0, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 5, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 7, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 1, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 3, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     13,
     11,
     y,
@@ -1995,19 +1995,19 @@ test "cdef libaom YUV420 reference 10-bit direction 6" {
   let y = cdef_reference_input(16, 16, 10, 188)
   let u = cdef_reference_input(8, 8, 10, 189)
   let v = cdef_reference_input(8, 8, 10, 190)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 6, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 7, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 0, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 1, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 6, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 0, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 2, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 4, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     16,
     16,
     y,
@@ -2045,19 +2045,19 @@ test "cdef libaom YUV420 reference 10-bit direction 7" {
   let y = cdef_reference_input(13, 11, 10, 191)
   let u = cdef_reference_input(7, 6, 10, 192)
   let v = cdef_reference_input(7, 6, 10, 193)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 7, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 0, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 1, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 2, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 7, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 1, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 3, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 5, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     13,
     11,
     y,
@@ -2095,19 +2095,19 @@ test "cdef libaom YUV420 reference 12-bit direction 0" {
   let y = cdef_reference_input(16, 16, 12, 204)
   let u = cdef_reference_input(8, 8, 12, 205)
   let v = cdef_reference_input(8, 8, 12, 206)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 0, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 1, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 2, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 3, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 0, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 2, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 4, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 6, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     16,
     16,
     y,
@@ -2145,19 +2145,19 @@ test "cdef libaom YUV420 reference 12-bit direction 1" {
   let y = cdef_reference_input(13, 11, 12, 207)
   let u = cdef_reference_input(7, 6, 12, 208)
   let v = cdef_reference_input(7, 6, 12, 209)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 1, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 2, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 3, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 4, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 1, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 3, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 5, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 7, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     13,
     11,
     y,
@@ -2195,19 +2195,19 @@ test "cdef libaom YUV420 reference 12-bit direction 2" {
   let y = cdef_reference_input(16, 16, 12, 210)
   let u = cdef_reference_input(8, 8, 12, 211)
   let v = cdef_reference_input(8, 8, 12, 212)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 2, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 3, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 4, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 5, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 2, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 4, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 6, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 0, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     16,
     16,
     y,
@@ -2245,19 +2245,19 @@ test "cdef libaom YUV420 reference 12-bit direction 3" {
   let y = cdef_reference_input(13, 11, 12, 213)
   let u = cdef_reference_input(7, 6, 12, 214)
   let v = cdef_reference_input(7, 6, 12, 215)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 3, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 4, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 5, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 6, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 3, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 5, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 7, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 1, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     13,
     11,
     y,
@@ -2295,19 +2295,19 @@ test "cdef libaom YUV420 reference 12-bit direction 4" {
   let y = cdef_reference_input(16, 16, 12, 216)
   let u = cdef_reference_input(8, 8, 12, 217)
   let v = cdef_reference_input(8, 8, 12, 218)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 4, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 5, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 6, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 7, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 4, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 6, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 0, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 2, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     16,
     16,
     y,
@@ -2345,19 +2345,19 @@ test "cdef libaom YUV420 reference 12-bit direction 5" {
   let y = cdef_reference_input(13, 11, 12, 219)
   let u = cdef_reference_input(7, 6, 12, 220)
   let v = cdef_reference_input(7, 6, 12, 221)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 5, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 6, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 7, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 0, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 5, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 7, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 1, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 3, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     13,
     11,
     y,
@@ -2395,19 +2395,19 @@ test "cdef libaom YUV420 reference 12-bit direction 6" {
   let y = cdef_reference_input(16, 16, 12, 222)
   let u = cdef_reference_input(8, 8, 12, 223)
   let v = cdef_reference_input(8, 8, 12, 224)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 6, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 7, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 0, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 1, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 6, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 0, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 2, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 4, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     16,
     16,
     y,
@@ -2445,19 +2445,19 @@ test "cdef libaom YUV420 reference 12-bit direction 7" {
   let y = cdef_reference_input(13, 11, 12, 225)
   let u = cdef_reference_input(7, 6, 12, 226)
   let v = cdef_reference_input(7, 6, 12, 227)
-  let y_params : Array[Av1CdefParams] = [
+  let y_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 15, secondary_strength: 0, damping: 3, direction: 7, },
     { primary_strength: 0, secondary_strength: 1, damping: 4, direction: 0, },
     { primary_strength: 2, secondary_strength: 2, damping: 5, direction: 1, },
     { primary_strength: 1, secondary_strength: 4, damping: 6, direction: 2, },
   ]
-  let uv_params : Array[Av1CdefParams] = [
+  let uv_params : Array[@moonav1.Av1CdefParams] = [
     { primary_strength: 7, secondary_strength: 1, damping: 3, direction: 7, },
     { primary_strength: 8, secondary_strength: 2, damping: 4, direction: 1, },
     { primary_strength: 0, secondary_strength: 4, damping: 5, direction: 3, },
     { primary_strength: 15, secondary_strength: 0, damping: 6, direction: 5, },
   ]
-  let (yf, uf, vf) = av1_cdef_filter_yuv420(
+  let (yf, uf, vf) = @moonav1.av1_cdef_filter_yuv420(
     13,
     11,
     y,

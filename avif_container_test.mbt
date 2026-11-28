@@ -41,7 +41,7 @@ test "avif container extracts the primary item" {
     b'\xC6', b'\xF8', b'\xC7', b'\xA7', b'\x86', b'\x12', b'\x89', b'\x4A', b'\x25',
     b'\x28', b'\x9C', b'\x70',
   ]
-  let parsed = avif_container_parse(data).unwrap()
+  let parsed = @moonav1.avif_container_parse(data).unwrap()
   assert_eq((parsed.width, parsed.height), (2, 2))
   assert_eq(parsed.av1c.length(), 4)
   assert_true(parsed.payload.length() > 8)
@@ -53,5 +53,5 @@ test "avif container rejects truncation" {
   let data : Array[Byte] = [
     b'\x00', b'\x00', b'\x00', b'\x20', b'f', b't', b'y', b'p',
   ]
-  assert_true(avif_container_parse(data) is None)
+  assert_true(@moonav1.avif_container_parse(data) is None)
 }

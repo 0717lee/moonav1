@@ -515,3 +515,75 @@ test "source view repeats the saved row past the frame bottom of a non-last stri
   assert_eq(av1_restoration_source_sample(view, 0, 10, 53, 1), 54 * 128 + 10)
   assert_eq(av1_restoration_source_sample(view, 0, 10, 55, 1), 55 * 128 + 10)
 }
+
+/// One stored boundary pair (two rows at upscaled width), or an empty
+/// array when the boundary is absent.
+fn av1_restoration_stripe_pair(
+  store : Av1RestorationStripeStore,
+  plane : Int32,
+  stripe : Int32,
+  above : Bool,
+) -> Array[Int32] {
+  if plane < 0 || plane >= store.planes.length() {
+    return []
+  }
+  let info = store.planes[plane]
+  if stripe < 0 || stripe >= info.count {
+    return []
+  }
+  if above {
+    info.top[stripe]
+  } else {
+    info.bottom[stripe]
+  }
+}
+
+///|
+/// Contract check for a saved store: stripe counts match the
+/// normative bounds, every stored pair holds exactly two rows at the
+/// plane's upscaled width, internal boundaries are populated and
+/// outer boundaries are empty.
+fn av1_restoration_stripe_store_valid(
+  store : Av1RestorationStripeStore,
+) -> Bool {
+  if store.planes.length() == 0 {
+    return false
+  }
+  for info in store.planes {
+    if info.count <= 0 || info.width <= 0 || info.height <= 0 {
+      return false
+    }
+    if info.starts.length() != info.count ||
+      info.ends.length() != info.count ||
+      info.top.length() != info.count ||
+      info.bottom.length() != info.count {
+      return false
+    }
+    for k in 0..<info.count {
+      if info.starts[k] < 0 ||
+        info.ends[k] <= info.starts[k] ||
+        info.ends[k] > info.height {
+        return false
+      }
+      for pair in [info.top[k], info.bottom[k]] {
+        if pair.length() != 0 && pair.length() != 2 * info.width {
+          return false
+        }
+      }
+    }
+    if info.top[0].length() != 0 || info.bottom[info.count - 1].length() != 0 {
+      return false
+    }
+    for k in 1..<info.count {
+      if info.top[k].length() != 2 * info.width {
+        return false
+      }
+    }
+    for k in 0..<(info.count - 1) {
+      if info.bottom[k].length() != 2 * info.width {
+        return false
+      }
+    }
+  }
+  true
+}

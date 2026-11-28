@@ -1,5 +1,8 @@
 import {
   "moonbitlang/core/bigint",
-  "moonbitlang/core/double",
   "moonbitlang/core/math",
 }
+
+import {
+  "moonbitlang/core/double",
+} for "wbtest"

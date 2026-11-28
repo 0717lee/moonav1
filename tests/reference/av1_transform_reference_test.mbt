@@ -68,7 +68,7 @@ test "av1 libaom all transform residuals 4x4 8-bit asymmetric" {
   let height = 4
   let bit_depth = 8
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -97,7 +97,7 @@ test "av1 libaom all transform residuals 4x4 8-bit asymmetric" {
     "fff9fff90002fff5fffbfffeffef0005fff2fff000030008fff700040003fffb", "fffafff9fff5fff0fffbfffefff400010003fff000070005fff70008000d0000",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -117,7 +117,7 @@ test "av1 libaom all transform residuals 8x8 8-bit asymmetric" {
   let height = 8
   let bit_depth = 8
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -154,7 +154,7 @@ test "av1 libaom all transform residuals 8x8 8-bit asymmetric" {
     "fffdfff70002fff10004ffeafff9fffd0001fff5fffe0006fff0fff9000800010006fff8fffcffef000f00030005fffbfff50005fffa000f000efffb000200050005000a0014fff40001fffd0002fff7fffe0001ffe8fff90001fffcfffdfffdfffbffec000800050005fff40001fff8ffed0009fffe0005000000050007fffd",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -174,7 +174,7 @@ test "av1 libaom all transform residuals 16x16 8-bit asymmetric" {
   let height = 16
   let bit_depth = 8
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -211,7 +211,7 @@ test "av1 libaom all transform residuals 16x16 8-bit asymmetric" {
     "0000fffdfff20003fffc0004fff2fff90002fffefffeffe00002fffcfffffff800000002fffaffef0006fffe0004fffe0005ffe2ffff0002000200020006fffe00060005fff400000002fff4fff9fff500020018fffa000400040005fff80003fffbfff3000700030000fff80003001c000000090002fffafffd0006000300030007ffff0002001400040014fff6fff200060000fffcfffd0008fffbfff80002fffd0005fff6000bffeeffe9fffa0005fffa0000fffffffa0004fff400030000fffc0000ffecfff1000ffffd0009fffe000efffcfff5fffffffdfffefffdfffafff7ffe8000d00060002fff8000500050004fffa00040007000bfff7000600010019fffffff8000bfff50007fffcffff0003fffb00010001fff7000bffecfffb0001001e0000fffffff60001000200090000fffffff90002000700100000fffdfff8ffe8fffd000dfffb0003fff10006ffff0002fff9fff300040000000000000004fff8ffffffe4ffff0007fffdfffa000c000700050004fff600040002000100040003000600040013ffe9fff30000fffb0000fffe0001fffe0000fffffff4fffc0007fff8000100090015000bfff0000afffafffc0001fffdfff600050000000ffffc0003ffff00000002fffb00130016fff80007fffb0005fffc0005fff60000fff4fff2fffffff40006fffefff9ffeb0012000300080007fffcfffd0001",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -231,7 +231,7 @@ test "av1 libaom all transform residuals 4x8 8-bit asymmetric" {
   let height = 8
   let bit_depth = 8
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -268,7 +268,7 @@ test "av1 libaom all transform residuals 4x8 8-bit asymmetric" {
     "fffafff9fff5fff0fffbfffefff400010004fff000070005fff70008000d0000000b000cfff9fffffffeffebfffefffafff200030004fff6fff3000700020007",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -288,7 +288,7 @@ test "av1 libaom all transform residuals 8x4 8-bit asymmetric" {
   let height = 4
   let bit_depth = 8
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -325,7 +325,7 @@ test "av1 libaom all transform residuals 8x4 8-bit asymmetric" {
     "fffdfff60002fff10004ffeafff9fffd0001fff5fffe0006fff0fff9000800010007fff8fffcffef000f00030005fffbfff50005fffa000f000efffa00020005",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -345,7 +345,7 @@ test "av1 libaom all transform residuals 8x16 8-bit asymmetric" {
   let height = 16
   let bit_depth = 8
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -382,7 +382,7 @@ test "av1 libaom all transform residuals 8x16 8-bit asymmetric" {
     "fffdfff60002fff10004ffeafff9fffd0001fff5fffe0006fff0fff9000800010007fff8fffcffef000f00030005fffbfff50005fffa000f000efffa000200050005000a0014fff40001fffd0002fff7fffe0001ffe8fff90001fffcfffdfffcfffbffec000800050005fff40001fff8ffed0009fffe0005000000050007fffd0014fff90004fffc0002fffc0000fff100110006fff5000cfffcffff000d0003ffeb00000001fff70006fff10004fffe0001ffeafffeffff000a0006fffa00060004000cfffdffee0003fffa0003fff70000fffd00150004fffb0000fff80002000afffeffff000c0012fff90007fffafff9ffee0001fff6fffb0011fffffffe",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -402,7 +402,7 @@ test "av1 libaom all transform residuals 16x8 8-bit asymmetric" {
   let height = 8
   let bit_depth = 8
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -439,7 +439,7 @@ test "av1 libaom all transform residuals 16x8 8-bit asymmetric" {
     "0000fffdfff20003fffc0004fff2fff90002fffefffeffe00002fffcfffffff800000002fffbffef0006fffe0004fffe0005ffe2ffff0002000200020006fffe00070005fff4ffff0002fff4fff9fff500020018fffa000400040005fff80003fffbfff3000700030000fff80003001c000000090002fffafffd0006000300020007ffff0002001400040014fff6fff200060000fffcfffd0008fffbfff80002fffd0005fff6000bffeeffe8fffa0005fffa0000fffffffa0004fff400030000fffc0000ffecfff1000ffffd0009fffe000efffcfff5fffffffdfffefffdfffafff7ffe8000d00060002fff9000500050004fffa00030007000bfff700060001",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -459,7 +459,7 @@ test "av1 libaom all transform residuals 4x4 10-bit asymmetric" {
   let height = 4
   let bit_depth = 10
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -488,7 +488,7 @@ test "av1 libaom all transform residuals 4x4 10-bit asymmetric" {
     "ffe3ffe60007ffd3ffeafff8ffbc0014ffc7ffc0000c0021ffdb0010000dffed", "ffe6ffe6ffd6ffc2ffecfff8ffd00005000effc1001c0012ffdd001d00330001",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -508,7 +508,7 @@ test "av1 libaom all transform residuals 8x8 10-bit asymmetric" {
   let height = 8
   let bit_depth = 10
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -545,7 +545,7 @@ test "av1 libaom all transform residuals 8x8 10-bit asymmetric" {
     "fff4ffdb0008ffc20010ffaaffe4fff50005ffd3fff80016ffbdffe400200003001affe1fff1ffbc003c000c0013ffecffd50013ffe9003b0039ffeb0009001400140028004fffce0003fff20009ffdbfff90004ffa0ffe40003ffeffff3fff2ffebffb2001f00140013ffce0004ffdfffb50023fff8001500030015001bfff4",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -565,7 +565,7 @@ test "av1 libaom all transform residuals 16x16 10-bit asymmetric" {
   let height = 16
   let bit_depth = 10
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -602,7 +602,7 @@ test "av1 libaom all transform residuals 16x16 10-bit asymmetric" {
     "0000fff5ffc8000dfff10010ffc6ffe30006fffafff9ff810008fff1fffcffde0001000affebffbd0016fff6000ffff80014ff87fffb0009000800090019fff7001a0015ffd1fffd0006ffd1ffe3ffd500070060ffe6001100100012ffdf000bffecffcc001a000dfffeffe0000a0070fffe00250008ffe8fff60017000d0009001dfffd0006004f00120050ffd9ffc80017fffeffeefff40020ffecffe00009fff50013ffd9002dffb8ffa2ffe70014ffe90002fffdffe90011ffd0000bfffefff10000ffafffc3003bfff30023fff70037ffeeffd3fffafff5fff9fff4ffe7ffddff9f003500150009ffe2001400140011ffe8000d001e002affdb001700040065fffcffe00029ffd3001dffeefffc000affec00050002ffdd002bffb0ffe9000600770000fffeffd80005000900220000fffaffe50009001a0040fffdfff4ffdeff9efff60033ffea000cffc20019fffa000bffe5ffce0010000100010000000fffdffffbff8efffa001bfff4ffe7002d001a00150011ffd90011000700020010000d00180011004bffa4ffcdfffeffed0001fff50002fff80001fffcffd1fff0001affdf000200250052002dffc10026ffe9fff30003fff5ffd70013fffe003affef0009fffdffff0007ffee004a005affde0019ffed0013fff10015ffda0000ffcfffc7fffbffd00016fff8ffe5ffad004b000b0020001cfff1fff30002",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -622,7 +622,7 @@ test "av1 libaom all transform residuals 4x8 10-bit asymmetric" {
   let height = 8
   let bit_depth = 10
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -659,7 +659,7 @@ test "av1 libaom all transform residuals 4x8 10-bit asymmetric" {
     "ffe7ffe6ffd6ffc2ffecfff8ffd00005000effc1001c0012ffdd001d00330001002c0030ffe2fffbfffaffaefff8ffeaffc8000b000fffd9ffcd001d0007001d",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -679,7 +679,7 @@ test "av1 libaom all transform residuals 8x4 10-bit asymmetric" {
   let height = 4
   let bit_depth = 10
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -716,7 +716,7 @@ test "av1 libaom all transform residuals 8x4 10-bit asymmetric" {
     "fff4ffdb0008ffc20010ffa9ffe4fff50005ffd3fff80016ffbdffe400200003001affe1fff1ffbc003c000b0013ffecffd50013ffe9003b0039ffeb00090014",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -736,7 +736,7 @@ test "av1 libaom all transform residuals 8x16 10-bit asymmetric" {
   let height = 16
   let bit_depth = 10
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -773,7 +773,7 @@ test "av1 libaom all transform residuals 8x16 10-bit asymmetric" {
     "fff4ffdb0008ffc20010ffaaffe4fff50005ffd3fff80016ffbdffe400200003001affe1fff1ffbc003c000c0013ffecffd50013ffe9003b0039ffeb0009001400140028004fffcf0003fff20009ffdbfff90004ffa0ffe40003ffeffff3fff2ffebffb2001f00140013ffce0004ffdfffb50023fff8001500030015001bfff3004fffe2000efff00006fff00001ffc300420019ffd40030fff0fff90036000affad00020004ffdc001affc60010fff70003ffaafff6fffd00250019ffea001a00110031fff4ffb7000dffe8000dffdcfffdfff200540010ffeb0000ffe000090028fff8fffb002f0046ffe3001affe6ffe3ffba0004ffd8ffee0043fffcfff9",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -793,7 +793,7 @@ test "av1 libaom all transform residuals 16x8 10-bit asymmetric" {
   let height = 8
   let bit_depth = 10
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -830,7 +830,7 @@ test "av1 libaom all transform residuals 16x8 10-bit asymmetric" {
     "0000fff5ffc8000dfff10010ffc6ffe30006fffafff9ff810008fff1fffcffde0001000affebffbd0017fff6000ffff80014ff87fffc0008000800090019fff7001a0015ffd1fffd0006ffd1ffe3ffd500070060ffe5001100100012ffdf000bffebffcc001a000dfffeffe0000a0070fffe00250008ffe8fff60017000d0009001dfffd0006004f00120050ffd9ffc80017fffeffeefff40020ffecffdf0009fff50013ffd9002cffb8ffa2ffe70014ffe90002fffdffe90011ffd0000bfffffff20000ffafffc3003bfff40023fff70037ffeeffd3fffafff4fff9fff4ffe7ffddff9f003500150009ffe1001400150011ffe8000d001e002affdb00170004",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -850,7 +850,7 @@ test "av1 libaom all transform residuals 4x4 12-bit asymmetric" {
   let height = 4
   let bit_depth = 12
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -879,7 +879,7 @@ test "av1 libaom all transform residuals 4x4 12-bit asymmetric" {
     "ff8dff99001bff4affa9ffe1feef0050ff1dfefe002f0085ff6d003e0034ffb4", "ff9aff97ff58ff07ffafffe1ff3d00150039ff0200720048ff72007500cb0004",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -899,7 +899,7 @@ test "av1 libaom all transform residuals 8x8 12-bit asymmetric" {
   let height = 8
   let bit_depth = 12
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -936,7 +936,7 @@ test "av1 libaom all transform residuals 8x8 12-bit asymmetric" {
     "ffcfff6c0021ff080041fea7ff91ffd30015ff4cffdd0057fef3ff91007f000a0069ff85ffc4feef00f2002d004cffafff54004dffa400ea00e4ffad0022004f005100a1013dff39000bffc60024ff6bffe40012fe7fff91000fffbbffccffc8ffacfec9007b0050004bff39000eff7cfed5008cffdf0054000b0053006bffce",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -956,7 +956,7 @@ test "av1 libaom all transform residuals 16x16 12-bit asymmetric" {
   let height = 16
   let bit_depth = 12
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -993,7 +993,7 @@ test "av1 libaom all transform residuals 16x16 12-bit asymmetric" {
     "0001ffd5ff210033ffc5003fff17ff8c0018ffe9ffe6fe03001effc5ffefff7900030026ffabfef40059ffd8003bffdf0050fe1affef0022001f00230062ffdb00680053ff43fff20018ff46ff8dff54001d0182ff940042003f0048ff7c002cffadff2e00660031fff9ff7f002901c0fff500940021ff9effd8005d003500240075fff30017013e0047013fff64ff1f005cfff7ffb7ffd0007fffb2ff7e0022ffd5004aff6500b3fee0fe86ff99004fffa4000afff4ffa20043ff40002bfffaffc6fffefebdff0c00ebffce008cffdd00ddffb6ff4dffeaffd2ffe3ffd2ff9cff75fe7e00d600530025ff86005000520045ffa20032007800a7ff6d005d000f0192fff2ff7e00a5ff4d0075ffb9ffef0029ffb100140009ff7400aafec0ffa5001601dcfffefff8ff5f0014002300880002ffe8ff910022006900fefff5ffcfff78fe78ffd700cfffa9002fff090066ffe9002fff93ff37004100050005ffff003eff7dffeefe39ffe7006cffceff9e00b4006700560044ff650043001c000a003e0036005e0041012afe92ff34fff8ffb60004ffd40007ffe00002fff0ff45ffc00069ff7c00080094014600b2ff020096ffa3ffcc000effd4ff5a004ffff900e7ffbb0024fff3fffe001dffb801280169ff770064ffb5004bffc40054ff670000ff3aff1effecff3e0058ffdfff94feb3012e002d00810070ffc5ffcb0008",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -1013,7 +1013,7 @@ test "av1 libaom all transform residuals 4x8 12-bit asymmetric" {
   let height = 8
   let bit_depth = 12
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -1050,7 +1050,7 @@ test "av1 libaom all transform residuals 4x8 12-bit asymmetric" {
     "ff9aff97ff58ff07ffafffe1ff3d00150039ff0200720048ff72007500cb000400af00beff87ffeaffe8feb7ffe0ffa6ff20002a003aff63ff350074001e0072",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -1070,7 +1070,7 @@ test "av1 libaom all transform residuals 8x4 12-bit asymmetric" {
   let height = 4
   let bit_depth = 12
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -1107,7 +1107,7 @@ test "av1 libaom all transform residuals 8x4 12-bit asymmetric" {
     "ffcfff6c0020ff080041fea7ff91ffd30015ff4cffdd0057fef3ff91007f000a0069ff85ffc4feef00f2002d004cffafff54004cffa400e900e4ffad0022004f",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -1127,7 +1127,7 @@ test "av1 libaom all transform residuals 8x16 12-bit asymmetric" {
   let height = 16
   let bit_depth = 12
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -1164,7 +1164,7 @@ test "av1 libaom all transform residuals 8x16 12-bit asymmetric" {
     "ffcfff6c0021ff080041fea7ff91ffd30015ff4cffdd0057fef3ff92007f000a0069ff85ffc4feef00f2002d004cffafff54004dffa400e900e4ffad0022004f005000a1013dff39000bffc60024ff6bffe40012fe7fff90000fffbbffccffc8ffacfec8007b0050004bff39000eff7cfed5008cffdf0054000a0053006bffce013cff850037ffbe0019ffbf0003ff0d01090065ff5100c1ffc0ffe400d90026feb500080012ff700067ff18003effdd000cfea9ffd8fff500920066ffa70066004500c4ffcffedd0035ff9e0032ff6ffff3ffc501520040ffaaffffff7f002200a0ffe1ffee00ba0118ff8b0067ff99ff8efee80013ff60ffb8010cfff0ffe5",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -1184,7 +1184,7 @@ test "av1 libaom all transform residuals 16x8 12-bit asymmetric" {
   let height = 8
   let bit_depth = 12
   let input = transform_reference_coefficients(width, height, bit_depth, false)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -1221,7 +1221,7 @@ test "av1 libaom all transform residuals 16x8 12-bit asymmetric" {
     "0001ffd4ff210033ffc5003fff17ff8c0019ffe9ffe6fe04001effc5ffefff7900030026ffabfef40059ffd8003bffdf0050fe1affee0022001f00230062ffdb00680053ff44fff20018ff46ff8dff54001d0182ff94004200400048ff7c002bffadff2e00660031fff9ff7f002801c0fff500940021ff9effd8005d003400250075fff30017013d0047013fff64ff1f005cfff7ffb7ffd00080ffb2ff7e0022ffd5004aff6500b3fee0fe87ff9a004fffa4000afff4ffa20043ff40002bfffbffc6fffefebdff0c00ebffce008cffdd00ddffb6ff4dffeaffd2ffe3ffd2ff9cff75fe7e00d600530025ff86005000520045ffa20032007900a7ff6d005d000f",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -1241,7 +1241,7 @@ test "av1 libaom all transform residuals 4x4 12-bit stress" {
   let height = 4
   let bit_depth = 12
   let input = transform_reference_coefficients(width, height, bit_depth, true)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -1270,7 +1270,7 @@ test "av1 libaom all transform residuals 4x4 12-bit stress" {
     "1debff993850ff4a1a5dffe1194e005012effefef989008509f9003ef066ffb4", "2d4200562be22d42d2be2d422d42d2be0039ff0200720048ff72007500cb0004",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -1290,7 +1290,7 @@ test "av1 libaom all transform residuals 8x8 12-bit stress" {
   let height = 8
   let bit_depth = 12
   let input = transform_reference_coefficients(width, height, bit_depth, true)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -1327,7 +1327,7 @@ test "av1 libaom all transform residuals 8x8 12-bit stress" {
     "400040000ca2eb58266e400040003e5ac000f490400040001eaec000c000cc7c4000c000e0314000f646c000339d4000e0054000c0004000ce0cf5184000c000005100a1013dff39000bffc60024ff6bffe40012fe7fff91000fffbbffccffc8400040000b1fcd30c000c000c000e001c00033324000f5cbc000e12940004000",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -1347,7 +1347,7 @@ test "av1 libaom all transform residuals 16x16 12-bit stress" {
   let height = 16
   let bit_depth = 12
   let input = transform_reference_coefficients(width, height, bit_depth, true)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -1384,7 +1384,7 @@ test "av1 libaom all transform residuals 16x16 12-bit stress" {
     "5a843c725a843a8df83e10c4c905cf004666e91b3d475a841adf5a845209d11ea58efb60ade9542df07a553d428919165a84c28b1e25a57cc159d91ea66e369549b707eae3d0a57ce935e3a8459614f45226c634f462a57c3aa5f4ac5a84d573c26b18e04c9412bbbe90c6fe20c54d2f0b26bba1cce926d149d2041ab862d2b53397c2cbd8f1461019ecb768f4384b29fca1b4a91234477ddff2be672cd8388cd8ea4be6df0ad39d49bce505ccc449b9ed42c7f54736f488c37943aefc75bf0f5a84048e5a84f3c200b02905bc291673a57cc3d9ef5ba57cf600c14bb8323b78acedf776d9b05a8403635a84cc40157aa57ccf2beb50f2015a2b13155a84cf92424afc3ebb46c40a0a5e477f37a2ed9bb6f7cd0319824aaa2c67e068b35fd8d8c84b2eb74090dfc5b87c125d4a9cfcd7b4cef4db4898197fbc59da473c7032612bfbb81bfc2e4949d942ce0142960b5db601202236efbf22ee184aa8e6d9c3faa57efd2baec2ba96f2e5a9dbe975ecaca57c137ae41fada230a3d6ffe2d13ffb5a8405e25105ac690fb4a998bb9ae5cba57c3b99e2c25a843f29278c5a33ca04b843f9051a3c5a8416831c3dbb1ae9f7b08b3ac80aa95a84c4c80abda57c29b33cf4e68bb577edc8401c3781dfc0b735f671430d3299d948b7c7fc1a46bb2bf1ce323acb253fbce4e64448440ac1b58302554a86ee2cbab120263f5ed39fc915",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -1404,7 +1404,7 @@ test "av1 libaom all transform residuals 4x8 12-bit stress" {
   let height = 8
   let bit_depth = 12
   let input = transform_reference_coefficients(width, height, bit_depth, true)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -1441,7 +1441,7 @@ test "av1 libaom all transform residuals 4x8 12-bit stress" {
     "400000562be04000c0004000311cc0000039ff0200720048ff72007500cb000400af00beff87ffeaffe8feb7ffe0ffa64000002ac000c000ce354000c0004000",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -1461,7 +1461,7 @@ test "av1 libaom all transform residuals 8x4 12-bit stress" {
   let height = 4
   let bit_depth = 12
   let input = transform_reference_coefficients(width, height, bit_depth, true)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -1498,7 +1498,7 @@ test "av1 libaom all transform residuals 8x4 12-bit stress" {
     "2d422d420ca2eb58266d2d422d422d42d2bef4902d422d421eaed2bed2bed2be2d42d2bee0312d42f646d2be2d422d42e0052d42d2be2d42d2bef5182d42d2be",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -1518,7 +1518,7 @@ test "av1 libaom all transform residuals 8x16 12-bit stress" {
   let height = 16
   let bit_depth = 12
   let input = transform_reference_coefficients(width, height, bit_depth, true)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -1555,7 +1555,7 @@ test "av1 libaom all transform residuals 8x16 12-bit stress" {
     "5a845a840ca2eb58266d5a845a843e5aa57cf49054635a841eaeba3aa57ccc7c4574a57ce0315a84f646a57c339d53d2e00553ada57c5a84ce0df518448ba57c005000a1013dff39000bffc60024ff6bffe40012fe7fff90000fffbbffccffc85a8443920b1fcd30a57ca57cac39e001abca33325a84f5cba57ce12a5a8443f3338aa57c43e21eb4a57c52390a7da57cf69d1f4dcd24444dad775a84a57c5a84feb500080012ff700067ff18003effdda57ca57ca57cad31bca1cdeee090f5ea5a840b37ad88a57ce152431e5a84319ebca05a84201ba57c0a135a84cd75ae171f50ae265a84a57c32ee09ebbd585a84ff8efee80013ff60ffb8010cfff0ffe5",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,
@@ -1575,7 +1575,7 @@ test "av1 libaom all transform residuals 16x8 12-bit stress" {
   let height = 8
   let bit_depth = 12
   let input = transform_reference_coefficients(width, height, bit_depth, true)
-  let types : Array[Av1TxType] = [
+  let types : Array[@moonav1.Av1TxType] = [
     Av1TxDctDct,
     Av1TxAdstDct,
     Av1TxDctAdst,
@@ -1612,7 +1612,7 @@ test "av1 libaom all transform residuals 16x8 12-bit stress" {
     "40003c6f40003a8adf883366c908dd1c4000e91c400040001ade40004000d120c000f9bfc0004000f18e400040001b3a4000c0002360c000c000d0e0c0003692400007e9e3d2c000ecc9e3a9400014f34000c000f462c0004000f4ac4000d575c26d18df400012bac000c70120c440000b25c000ccec26cf4000041ac000d2b83395c2ced8f3400019ebc000f4384000fca1c00012334000dff3c0002cd6388ad8ec4000df0cd3a04000e506ccc64000ed43c7f84000f488c37c4000fc75c0004000048d4000f3c217442903c0001672c000c000ef5bc000f600c14ec0003b75c000f777d9b2400003634000cc431bfbc000cf2dd0cdf202400013144000cf94",
   ]
   for index in 0..<types.length() {
-    let actual = av1_inverse_transform_2d(
+    let actual = @moonav1.av1_inverse_transform_2d(
       types[index],
       input,
       width,

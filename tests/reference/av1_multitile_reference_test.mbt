@@ -7,7 +7,7 @@ fn av1_multitile_reference_expected(
   height : Int,
   bit_depth : Int,
   values : Array[(Int, Int, Int)],
-) -> Image {
+) -> @moonav1.Image {
   let y = Array::make(width * height, 0)
   let u = Array::make(width * height / 4, 0)
   let v = Array::make(width * height / 4, 0)
@@ -29,7 +29,7 @@ fn av1_multitile_reference_expected(
       }
     }
   }
-  av1_yuv420_highbd_to_rgba(width, height, y, u, v, bit_depth).unwrap()
+  @moonav1.av1_yuv420_highbd_to_rgba(width, height, y, u, v, bit_depth).unwrap()
 }
 
 ///|
@@ -40,7 +40,7 @@ test "external libaom multi-tile tiles2x1_8bit_q10" {
     b'\x00', b'\x04', b'\x00', b'\xEB', b'\xC8', b'\xE2', b'\x40', b'\x00', b'\xEB',
     b'\xCC', b'\x9F',
   ]
-  let actual = av1_decode(stream).unwrap()
+  let actual = @moonav1.av1_decode(stream).unwrap()
   let expected = av1_multitile_reference_expected(128, 64, 8, [
     (64, 128, 128),
     (96, 128, 128),
@@ -61,7 +61,7 @@ test "external libaom multi-tile tiles1x2_8bit_q10" {
     b'\x00', b'\x04', b'\x00', b'\xEB', b'\xC8', b'\xE2', b'\x40', b'\x00', b'\xEB',
     b'\xCC', b'\x9F',
   ]
-  let actual = av1_decode(stream).unwrap()
+  let actual = @moonav1.av1_decode(stream).unwrap()
   let expected = av1_multitile_reference_expected(64, 128, 8, [
     (64, 128, 128),
     (96, 128, 128),
@@ -83,7 +83,7 @@ test "external libaom multi-tile tiles2x2_8bit_q10" {
     b'\xEB', b'\xCC', b'\x9F', b'\x03', b'\x00', b'\xE2', b'\x3A', b'\x4B', b'\x00',
     b'\xE2', b'\x36', b'\xB7', b'\x40',
   ]
-  let actual = av1_decode(stream).unwrap()
+  let actual = @moonav1.av1_decode(stream).unwrap()
   let expected = av1_multitile_reference_expected(128, 128, 8, [
     (64, 128, 128),
     (96, 128, 128),
@@ -106,7 +106,7 @@ test "external libaom multi-tile tiles2x1_10bit_q10" {
     b'\x00', b'\x04', b'\x00', b'\xEB', b'\xC9', b'\x8F', b'\xC0', b'\x00', b'\xEB',
     b'\xCD', b'\xFD',
   ]
-  let actual = av1_decode(stream).unwrap()
+  let actual = @moonav1.av1_decode(stream).unwrap()
   let expected = av1_multitile_reference_expected(128, 64, 10, [
     (256, 512, 512),
     (384, 512, 512),
@@ -127,7 +127,7 @@ test "external libaom multi-tile tiles1x2_10bit_q10" {
     b'\x00', b'\x04', b'\x00', b'\xEB', b'\xC9', b'\x8F', b'\xC0', b'\x00', b'\xEB',
     b'\xCD', b'\xFD',
   ]
-  let actual = av1_decode(stream).unwrap()
+  let actual = @moonav1.av1_decode(stream).unwrap()
   let expected = av1_multitile_reference_expected(64, 128, 10, [
     (256, 512, 512),
     (384, 512, 512),
@@ -149,7 +149,7 @@ test "external libaom multi-tile tiles2x2_10bit_q10" {
     b'\xEB', b'\xCD', b'\xFD', b'\x03', b'\x00', b'\xE2', b'\x3B', b'\x99', b'\x00',
     b'\xE2', b'\x37', b'\x5D', b'\x40',
   ]
-  let actual = av1_decode(stream).unwrap()
+  let actual = @moonav1.av1_decode(stream).unwrap()
   let expected = av1_multitile_reference_expected(128, 128, 10, [
     (256, 512, 512),
     (384, 512, 512),
@@ -172,7 +172,7 @@ test "external libaom multi-tile tiles2x1_12bit_q10" {
     b'\x00', b'\x00', b'\x04', b'\x00', b'\xEB', b'\xC9', b'\xCC', b'\xC0', b'\x00',
     b'\xEB', b'\xCE', b'\x77',
   ]
-  let actual = av1_decode(stream).unwrap()
+  let actual = @moonav1.av1_decode(stream).unwrap()
   let expected = av1_multitile_reference_expected(128, 64, 12, [
     (1026, 2048, 2048),
     (1537, 2048, 2048),
@@ -193,7 +193,7 @@ test "external libaom multi-tile tiles1x2_12bit_q10" {
     b'\x00', b'\x00', b'\x04', b'\x00', b'\xEB', b'\xC9', b'\xCC', b'\xC0', b'\x00',
     b'\xEB', b'\xCE', b'\x77',
   ]
-  let actual = av1_decode(stream).unwrap()
+  let actual = @moonav1.av1_decode(stream).unwrap()
   let expected = av1_multitile_reference_expected(64, 128, 12, [
     (1026, 2048, 2048),
     (1537, 2048, 2048),
@@ -215,7 +215,7 @@ test "external libaom multi-tile tiles2x2_12bit_q10" {
     b'\x00', b'\xEB', b'\xCE', b'\x77', b'\x03', b'\x00', b'\xE2', b'\x3C', b'\x0F',
     b'\x00', b'\xE2', b'\x37', b'\x97', b'\x40',
   ]
-  let actual = av1_decode(stream).unwrap()
+  let actual = @moonav1.av1_decode(stream).unwrap()
   let expected = av1_multitile_reference_expected(128, 128, 12, [
     (1026, 2048, 2048),
     (1537, 2048, 2048),

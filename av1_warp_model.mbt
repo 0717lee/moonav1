@@ -552,14 +552,14 @@ fn av1_warp_matches(
   field : Av1MotionField,
   row : Int,
   col : Int,
-  ref : Int,
+  ref_frame : Int,
 ) -> Bool {
   if row < 0 || col < 0 || row >= field.rows || col >= field.cols {
     false
   } else {
     let unit = row * field.cols + col
     // The second reference is NONE for a single-reference neighbour.
-    field.refs[unit * 2] == ref && field.refs[unit * 2 + 1] == -1
+    field.refs[unit * 2] == ref_frame && field.refs[unit * 2 + 1] == -1
   }
 }
 
@@ -996,8 +996,8 @@ fn av1_warp_predict(
   plane : Int,
   mi_col : Int,
   mi_row : Int,
-  plane_x : Int,
-  plane_y : Int,
+  _plane_x : Int,
+  _plane_y : Int,
   plane_width : Int,
   plane_height : Int,
   compound? : Bool = false,

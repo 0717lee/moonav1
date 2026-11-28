@@ -37,14 +37,14 @@ test "avif stage one extracts a real 8-bit 4:2:0 tile" {
     b'\x32', b'\x09', b'\x10', b'\x00', b'\x00', b'\x00', b'\x4A', b'\x7D', b'\xF7',
     b'\xFF', b'\xFF',
   ]
-  let c = avif_container_parse(data).unwrap()
+  let c = @moonav1.avif_container_parse(data).unwrap()
   assert_eq((c.width, c.height, c.bit_depth), (64, 64, 8))
   assert_true(c.yuv420)
-  let seq = av1_sequence_info(c.payload).unwrap()
+  let seq = @moonav1.av1_sequence_info(c.payload).unwrap()
   assert_eq((seq.width, seq.height, seq.bit_depth), (64, 64, 8))
-  let frame_info = av1_frame_info(c.payload).unwrap()
+  let frame_info = @moonav1.av1_frame_info(c.payload).unwrap()
   assert_true(frame_info.payload_size > 0)
-  let input = avif_stage1_input(data).unwrap()
+  let input = @moonav1.avif_stage1_input(data).unwrap()
   assert_eq((input.width, input.height, input.bit_depth), (64, 64, 8))
   assert_true(input.tile_payload.length() > 0)
   assert_eq(input.base_q_idx, 0)
@@ -61,6 +61,6 @@ test "avif stage one extracts a real 8-bit 4:2:0 tile" {
   for i in 0..<flat.length() {
     canonical[start + i] = flat[i]
   }
-  let decoded = avif_decode(canonical).unwrap()
+  let decoded = @moonav1.avif_decode(canonical).unwrap()
   assert_eq(decoded.get_pixel(0, 0), (b'\x82', b'\x82', b'\x82', b'\xFF'))
 }

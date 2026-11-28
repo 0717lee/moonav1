@@ -26,8 +26,8 @@ fn ga_test_box(typ : Array[Byte], payload : Array[Byte]) -> Array[Byte] {
 
 ///|
 test "grid and animation metadata reject malformed input" {
-  assert_true(avif_grid_descriptor([]) is None)
-  assert_true(avif_animation_descriptor([]) is None)
+  assert_true(@moonav1.avif_grid_descriptor([]) is None)
+  assert_true(@moonav1.avif_animation_descriptor([]) is None)
 }
 
 ///|
@@ -88,7 +88,7 @@ test "animation descriptor returns ordered sample extents" {
   for _ in 0..<120 {
     data.push(0)
   }
-  let parsed = avif_animation_descriptor(data).unwrap()
+  let parsed = @moonav1.avif_animation_descriptor(data).unwrap()
   assert_eq(parsed.timescale, 1000)
   assert_eq(parsed.frames.length(), 2)
   assert_eq(
@@ -101,7 +101,7 @@ test "animation descriptor returns ordered sample extents" {
   )
   assert_eq(parsed.frames[1].offset, 103)
   assert_eq(parsed.frames[1].timestamp, 10)
-  let extracted = avif_animation_sample_payloads(data).unwrap()
+  let extracted = @moonav1.avif_animation_sample_payloads(data).unwrap()
   assert_eq(extracted.1.length(), 2)
   assert_eq(extracted.1[0].length(), 3)
 }
@@ -230,15 +230,15 @@ test "animation decoder reads BMFF samples and returns pixels" {
   for b in mdat {
     data.push(b)
   }
-  assert_true(avif_animation_descriptor(data) is Some(_))
-  let animation = avif_decode_animation(data).unwrap()
+  assert_true(@moonav1.avif_animation_descriptor(data) is Some(_))
+  let animation = @moonav1.avif_decode_animation(data).unwrap()
   assert_eq(animation.frames.length(), 2)
   assert_eq(
     (animation.frames[0].image.width, animation.frames[1].image.height),
     (64, 64),
   )
-  let frame0 = avif_decode_animation_frame(data, 0).unwrap()
-  let frame1 = avif_decode_animation_frame(data, 15).unwrap()
+  let frame0 = @moonav1.avif_decode_animation_frame(data, 0).unwrap()
+  let frame1 = @moonav1.avif_decode_animation_frame(data, 15).unwrap()
   assert_eq((frame0.width, frame0.height), (64, 64))
   assert_eq((frame1.width, frame1.height), (64, 64))
   // Dimensions alone do not prove the samples were decoded. Both frames come
@@ -246,7 +246,7 @@ test "animation decoder reads BMFF samples and returns pixels" {
   // decode of that sample, sample for sample.
   // The sample is a bare AV1 payload, so the reference is a direct AV1 decode
   // of the same bytes rather than a single-image AVIF parse.
-  let direct = av1_decode(sample).unwrap()
+  let direct = @moonav1.av1_decode(sample).unwrap()
   assert_eq((direct.width, direct.height), (64, 64))
   for frame in [frame0, frame1] {
     for y in 0..<frame.height {
@@ -387,14 +387,14 @@ test "animation container walks three distinct frames" {
   let data = assemble([0, 0, 0])
   let base = data.length() - (sizes[0] + sizes[1] + sizes[2])
   let container = assemble([base, base + sizes[0], base + sizes[0] + sizes[1]])
-  let descriptor = match avif_animation_descriptor(container) {
+  let descriptor = match @moonav1.avif_animation_descriptor(container) {
     Some(value) => value
     None => fail("three-frame animation container descriptor rejected")
   }
-  let extracted = avif_animation_sample_payloads(container).unwrap()
+  let extracted = @moonav1.avif_animation_sample_payloads(container).unwrap()
   assert_eq(extracted.1.length(), 3)
   assert_eq(descriptor.frames.length(), 3)
-  let animation = match avif_decode_animation(container) {
+  let animation = match @moonav1.avif_decode_animation(container) {
     Some(value) => value
     None => fail("three-frame animation container rejected")
   }
@@ -403,7 +403,7 @@ test "animation container walks three distinct frames" {
   assert_eq(animation.frames[2].duration, 40)
   // The key sample decodes on its own, so frame 0 is pinned against an
   // independent single-sample decode with no container and no reference state.
-  let standalone = match av1_decode(unit_bytes[0]) {
+  let standalone = match @moonav1.av1_decode(unit_bytes[0]) {
     Some(value) => value
     None => fail("standalone key unit decode rejected")
   }
@@ -421,13 +421,13 @@ test "animation container walks three distinct frames" {
   // this very sequence in the inter suite; what is added here is that the BMFF
   // walk extracts exactly the same bytes in the same order.
   let timed = match
-    avif_decode_animation_samples(1000, [0, 40, 80], [40, 40, 40], unit_bytes) {
+    @moonav1.avif_decode_animation_samples(1000, [0, 40, 80], [40, 40, 40], unit_bytes) {
     Some(value) => value
     None => fail("timing-table walk of the same units rejected")
   }
   let mut index = 0
   while index < 3 {
-    let frame = avif_decode_animation_frame(container, index * 40).unwrap()
+    let frame = @moonav1.avif_decode_animation_frame(container, index * 40).unwrap()
     assert_eq((frame.width, frame.height), (64, 64))
     for y in 0..<frame.height {
       for x in 0..<frame.width {

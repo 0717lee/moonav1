@@ -4,7 +4,7 @@
 
 ///|
 fn rgba16_reference_check(
-  image : Image16,
+  image : @moonav1.Image16,
   expected : Array[Int],
   width : Int,
   height : Int,
@@ -91,9 +91,9 @@ test "RGBA16 independent identity_444_8bit" {
     "baba2c2c7373ffffdfdf51519898ffff44447676bdbdffff69699b9b2222ffff8e8ec0c04747ffffb3b325256c6cffffd8d84a4a9191ffff",
     "3d3d6f6fb6b6ffff62629494dbdbffff8787b9b94040ffffacacdede6565ffffd1d143438a8affff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -119,9 +119,9 @@ test "RGBA16 independent identity_444_8bit" {
     "d0914bdda8af133144f5044c58824733a818891688351a8c42a74c876b57254f8266b960d3430fb97a03c9a9f03c0d54aa9f58485d76a33c",
     "aabf2414e50456f7d5922bc4a17f3835cfbff3bf5b4b7a6bb35fbea8676155c37368acab85ebe252bd9e80",
   ])
-  rgba16_reference_check(av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
+    @moonav1.av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -202,9 +202,9 @@ test "RGBA16 independent bt2020_ncl_444_10bit" {
     "06ffffa9ece109c881ffff6a13a79344fbffff907ccec20000ffffe2e605cf8b54ffff146f00000000ffff65d9db073a69ffff00004590b2",
     "e3ffff4c697c9cffffffffeed175cd233effffffffdcd99fb7fffff6c47904a851ffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -236,9 +236,9 @@ test "RGBA16 independent bt2020_ncl_444_10bit" {
     "5f32482d2934e868cd9fb4d1823015698fc68fdeb3979fe0541f114dc531b12790d5161e6cfcb7b123e8e9cd4458a4746c4c6c4d445947b8",
     "44a42fff6768a4ba870b3eca8e6794e023254c9659c02007b0e0a91d41e8fbff992a576995651065e5fe70a1d2b7b64d7ae550",
   ])
-  rgba16_reference_check(av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
+    @moonav1.av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -312,9 +312,9 @@ test "RGBA16 independent nclx709_full_444_8bit" {
     "5c13f413ffff82e72820067effff9b17308718e8ffff3e7717b80000ffffe2d6e4c49156ffffc675f0100000ffff6ad5bc1df569ffff8305",
     "c48407d4ffff26659091ffffffffcac478c28042ffffffff44cf92acffff52c3511be455ffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -394,9 +394,9 @@ test "RGBA16 independent nclx709_limited_444_10bit" {
     "06ffff8af771140d81ffff930c048b78f9fffffd7997c20000ffff92e83bd23556ffffeb74f8010000ffff81e3d311ba68ffff0000038718",
     "e2fffff365a796ffffffffbbd2eecf0140ffffffffc9df6bb8ffff4bced20d5a51ffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -470,9 +470,9 @@ test "RGBA16 independent fcc_limited_444_8bit" {
     "06fffffae30000cd7cffff3c17e99052f3ffffaf7dd8d80000ffff22e4f6d7c859ffff256a00000000ffff99d000006166ffffda031391e6",
     "dcffff4d6a3190ffffffffc0d021d85b43ffffffff3fd7e0b9ffff37bd0000f54fffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -498,9 +498,9 @@ test "RGBA16 independent fcc_limited_444_8bit" {
     "d0914bdda8af133144f5044c58824733a818891688351a8c42a74c876b57254f8266b960d3430fb97a03c9a9f03c0d54aa9f58485d76a33c",
     "aabf2414e50456f7d5922bc4a17f3835cfbff3bf5b4b7a6bb35fbea8676155c37368acab85ebe252bd9e80",
   ])
-  rgba16_reference_check(av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
+    @moonav1.av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -581,9 +581,9 @@ test "RGBA16 independent smpte240_full_444_10bit" {
     "19137215ffff71e7a41ed17effff9c1888855ce6ffffa87726bb0000ffffb4d737c62b59fffffd7592115a02ffff0ad6dd1ce569ffff3406",
     "878243d2ffff4066978dffffffffb9c4b0c41346fffffffffacf9dadffffa2c3db19cd55ffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -615,9 +615,9 @@ test "RGBA16 independent smpte240_full_444_10bit" {
     "5f32482d2934e868cd9fb4d1823015698fc68fdeb3979fe0541f114dc531b12790d5161e6cfcb7b123e8e9cd4458a4746c4c6c4d445947b8",
     "44a42fff6768a4ba870b3eca8e6794e023254c9659c02007b0e0a91d41e8fbff992a576995651065e5fe70a1d2b7b64d7ae550",
   ])
-  rgba16_reference_check(av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
+    @moonav1.av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -703,9 +703,9 @@ test "RGBA16 independent ycgco_full_444_12bit" {
     "95dde3ffff2773321f0000ffff399856690000ffff00007bb3a774ffff5de2943d80ffff1eb8878eeaffff766cd1117005ffff8991f55b00",
     "00ffff00001aa6577bffffa21b3ef04556ffffffff577a3ef1ffffffff7cc42cccffffd88a954e0000ffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -744,9 +744,9 @@ test "RGBA16 independent ycgco_full_444_12bit" {
     "79d7f79e7381f2d35ab0281fe9ca6a4e30c0d0b992f8de99b9b2aae6cb2ad4d79b2aae73c2b17704853bb1a86bcd2af0b839b5b978792591",
     "476715cdc3dab439af367a2931ad0a59138ea0",
   ])
-  rgba16_reference_check(av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
+    @moonav1.av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -833,9 +833,9 @@ test "RGBA16 independent derived_ncl_444_12bit" {
     "05fffffdf3ba0e077fffff430e7f8b59f8ffffe77a92c60000ffff8ae755d3ef56ffffbf7300000000ffff62e06d0c2369ffff0000318975",
     "e2ffff4c67f495fffffffff0d308d10b41ffffffffcbdd5dbaffffc8cc1f0a3f53ffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -874,9 +874,9 @@ test "RGBA16 independent derived_ncl_444_12bit" {
     "79d7f79e7381f2d35ab0281fe9ca6a4e30c0d0b992f8de99b9b2aae6cb2ad4d79b2aae73c2b17704853bb1a86bcd2af0b839b5b978792591",
     "476715cdc3dab439af367a2931ad0a59138ea0",
   ])
-  rgba16_reference_check(av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
+    @moonav1.av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -956,9 +956,9 @@ test "RGBA16 independent bt2020_cl_444_10bit" {
     "f5aea211055effff5ed96038c387ffff762a876195b1ffffc952978a9609ffff7b7c3cb5cd2dfffff9a57b0b3c56ffff3ad10631c87effff",
     "0f23fb58b2a9ffff184bc08258d5ffffe773a3adc226fffffc9df8d8834dffff5ec988282877ffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -989,9 +989,9 @@ test "RGBA16 independent bt2020_cl_444_10bit" {
     "80a6b69ecb03c5d57bf9cf7f7b66015b99c5b7481ed27815bb0c540f097fbf92e5da330182130ef86547e07d34b5d053a92890bc62d6c34f",
     "9100d855f17b3443736ac12edd509c7b26e79572124830114eee3cbcfa20df2ba0a86178092b987fb2bf327bfa2756c68c8291f8c61c",
   ])
-  rgba16_reference_check(av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
+    @moonav1.av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -1077,9 +1077,9 @@ test "RGBA16 independent derived_cl_444_12bit" {
     "27aee9104d5dffff6ad9fe372e87ffff2f2abd60a5b1ffff89528d8a4409ffff187c43b5862dffff78a66d0bee55ffff8ad1a230807fffff",
     "f9224859eba9ffff224b058329d5ffff72747ead4626ffffc29eb1d86d4effffbcc98729f077ffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -1117,9 +1117,9 @@ test "RGBA16 independent derived_cl_444_12bit" {
     "099f6ecf7b33d48547636bf297e023b0b906eaf1d40e5e98f990b94577735cdf0226b0d55de7ceffae4175760f08792a92dc8b6f9dba6ab0",
     "92c20d9dec96ce9a4114d7fbd1ea7736e83dbc1f69cec3c2780f3e34ff0d90fb687237ee42e2c557945d73fc84261b9cab10b8",
   ])
-  rgba16_reference_check(av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
+    @moonav1.av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -1200,9 +1200,9 @@ test "RGBA16 independent ictcp_pq_444_10bit" {
     "d0ba9e2d7573ffff21df7251b798ffffba44dc7603bdffff94693d9b9d22ffff088f83c04d48ffff3eb39c23d16cffff74d8644b1e91ffff",
     "503d166f9eb6ffff6762a794cfdbffff64878bb91541ffff7eace5ded764ffffb9d1b443828affff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -1235,9 +1235,9 @@ test "RGBA16 independent ictcp_pq_444_10bit" {
     "0a5515c9921ce3e12d0280ac53781132562be4f25d68b154c294317cb40f7221bdacd31faa57d93edc1743d98576e44f779898ee5c4723a5",
     "a558a8b19eb83532d260",
   ])
-  rgba16_reference_check(av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
+    @moonav1.av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -1324,9 +1324,9 @@ test "RGBA16 independent ictcp_hlg_444_12bit" {
     "b2bddd3d4773ffff75e2c3636b98ffff7148ba79aebdffffbb6a5b9cdb2bffffc39031c15c4effff20b7ea377d6cffffcbdb405cb691ffff",
     "2942b372ffb6ffff0f66a59805dcffff0f8a8ebac347ffffb9af87df606effff2ad5f954fe8affff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -1365,9 +1365,9 @@ test "RGBA16 independent ictcp_hlg_444_12bit" {
     "725f1303a0f987151e76615daed594257492d3d50a820b3f5c9bcffefcab23b350b7cc5ba2a2103f8146419bdb4ae2e1d8a25dd8468e7a2c",
     "dda21421e6a81c22771e33c83401702f728fb266526552a50ed87e4814750e16",
   ])
-  rgba16_reference_check(av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
+    @moonav1.av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -1453,9 +1453,9 @@ test "RGBA16 independent ydzdx_xyz_444_12bit" {
     "00ffffffff33c75b97ffffffff0000614effffffff000040c2ffff000011f6eef5ffff93bd90dd0000ffffffffd4ca1983ffffffff000000",
     "00ffffffff000027b4ffff0000d4f8ceebffff0000fae880ffff0a60ced169ffffffff96b996ccffffffff000075a4ffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -1494,9 +1494,9 @@ test "RGBA16 independent ydzdx_xyz_444_12bit" {
     "79d7f79e7381f2d35ab0281fe9ca6a4e30c0d0b992f8de99b9b2aae6cb2ad4d79b2aae73c2b17704853bb1a86bcd2af0b839b5b978792591",
     "476715cdc3dab439af367a2931ad0a59138ea0",
   ])
-  rgba16_reference_check(av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
+    @moonav1.av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -1576,9 +1576,9 @@ test "RGBA16 independent ycgco_limited_444_10bit" {
     "8bd4feffff406ba1020000fffff6978c580000ffff000077ae5e7dffff710dffffd351ffffffff337c80ffff061ed283ddffffe78e994700",
     "00ffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -1610,9 +1610,9 @@ test "RGBA16 independent ycgco_limited_444_10bit" {
     "5f32482d2934e868cd9fb4d1823015698fc68fdeb3979fe0541f114dc531b12790d5161e6cfcb7b123e8e9cd4458a4746c4c6c4d445947b8",
     "44a42fff6768a4ba870b3eca8e6794e023254c9659c02007b0e0a91d41e8fbff992a576995651065e5fe70a1d2b7b64d7ae550",
   ])
-  rgba16_reference_check(av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.av1_decode_rgba16(obu).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
+    @moonav1.av1_decode_native(obu).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -1691,9 +1691,9 @@ test "RGBA16 independent static_matrix6_8bit" {
     "7580c8cb1e7e31319692d9d51096a2a24aaf2f0e57b0131319b4141aefd18484d3c55a2124ebf5f5ffd599276f5d66667a32da2f8f7ad7d7",
     "8e43a633769548488655243c2db6b9b9f96300403cd22a2a",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -1772,9 +1772,9 @@ test "RGBA16 independent static_matrix6_8bit_reversed_prem" {
     "af1828273c183131205ddb87565fa2a2100d0f01240d13133a5d800dac6c848411be0b20ebe1f5f59955d70f602566668f2a58285667d7d7",
     "1313950e332a48480c3ea22b2b84b9b977108b0aa0222a2a",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -1878,7 +1878,7 @@ test "RGBA16 independent animation_matrix6_8bit" {
     "9b1db0f1a04e4d6d13bfeb03e88440a75d3ae0e2b7a5d4e2dba2b60af98ce53c868421991c79ce756f38ad2153d46520c17e6a20394bcbe6",
     "a1ad5ad5cb3deb37bfd3abd82624297fe487c9d9a058ade835c2247792613223fab44606f5fe84786feefd1bd30d0f30",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   rgba16_reference_check(
     animation.frames[0].image.to_rgba16().unwrap(),
     native_test_expand([
@@ -2110,7 +2110,7 @@ test "RGBA16 independent animation_matrix6_8bit_swapped_tracks" {
     "9b1db0f1a04e4d6d13bfeb03e88440a75d3ae0e2b7a5d4e2dba2b60af98ce53c868421991c79ce756f38ad2153d46520c17e6a20394bcbe6",
     "a1ad5ad5cb3deb37bfd3abd82624297fe487c9d9a058ade835c2247792613223fab44606f5fe84786feefd1bd30d0f30",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   rgba16_reference_check(
     animation.frames[0].image.to_rgba16().unwrap(),
     native_test_expand([
@@ -2342,7 +2342,7 @@ test "RGBA16 independent animation_matrix6_8bit_prem_targets_color" {
     "9b1db0f1a04e4d6d13bfeb03e88440a75d3ae0e2b7a5d4e2dba2b60af98ce53c868421991c79ce756f38ad2153d46520c17e6a20394bcbe6",
     "a1ad5ad5cb3deb37bfd3abd82624297fe487c9d9a058ade835c2247792613223fab44606f5fe84786feefd1bd30d0f30",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   rgba16_reference_check(
     animation.frames[0].image.to_rgba16().unwrap(),
     native_test_expand([
@@ -2558,9 +2558,9 @@ test "RGBA16 independent static_matrix6_10bit" {
     "64c7435a1c70d082d7cef278638c9e937bd57995aaa8c7a4e413bbb2f0c499b50e1bc7cf37e182c62922b4ec7efdffd599276f5d86197a32",
     "da2f8f7acd352645af36399914524456f93dc9b65b6ef766a64476d300a28a",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -2691,7 +2691,7 @@ test "RGBA16 independent animation_matrix6_10bit" {
     "fee70e7ef309d19e9bfceca5f53c3591e168e8df0898cf04897b9ec621582886e58eb025b3898b56dd2f24250256e5232b057dd41f582b6e",
     "70",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   rgba16_reference_check(
     animation.frames[0].image.to_rgba16().unwrap(),
     native_test_expand([
@@ -2909,9 +2909,9 @@ test "RGBA16 independent static_matrix6_12bit" {
     "d46671aec74a5b0ddc8d82bcce6d781de39c93d5d586952eea92a40714a9b23ef1bcb50e1bc4cf4ff8a9c61422e4ec5fffffd599276f5d60",
     "067a32da2f8f7a710d2645af36399981144456f93dc9b6921bf766a64476d3a222",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -3044,7 +3044,7 @@ test "RGBA16 independent animation_matrix6_12bit" {
     "b53616ee1fdd4bd272b4b05ed5fc3e841ba794bd467155359f6e3ea0519e232d321dedad7e614aa043f14ffb4b0f1d9adb2f4db9a94eac94",
     "51b30919d97938bfd68d6277fef3e90ce63778c7df8708005174ec7221568411477825045d76104e6be9af89",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   rgba16_reference_check(
     animation.frames[0].image.to_rgba16().unwrap(),
     native_test_expand([
@@ -3264,9 +3264,9 @@ test "RGBA16 independent static_matrix0_10bit" {
     "e8d55324716dc7db5a1c708282b7ce7878638c5e9375d54595aaa898a4d81394b2f0c479b5061ba4cf37e1a1c61e22caec7efdd7d728285f",
     "5f86193333a12fd57bcd35af44a236f9981452ea551d3e46b65b6e0c67da44a3d3a28a",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -3406,7 +3406,7 @@ test "RGBA16 independent animation_matrix0_10bit" {
     "c3d795f7a1940d18bc37cb049ec6e31f03e9b53048561248da20b725abf7e0464b358c233ea34557e7f4a4075be327ce7bae12ad9273c2ae",
     "633ec1385fdc471f495bf88759d46b978a7c7860c1ecd5058a7046dc997e2aedc93f21d3bf248ce6403465b9b51a8c",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   rgba16_reference_check(
     animation.frames[0].image.to_rgba16().unwrap(),
     native_test_expand([
@@ -3624,9 +3624,9 @@ test "RGBA16 independent static_matrix0_12bit" {
     "e8fcd46171b5c7585b0ddc8082bece6c781de38b93d5d586952eea95a40914a6b23ef1afb5121bcacf4ff8b8c61722e2ec5fffd7d728285f",
     "5f60063333a12fd57b710daf44a236f9988114ea551d3e46b6921b0c67da44a3d3a222",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -3757,7 +3757,7 @@ test "RGBA16 independent animation_matrix0_12bit" {
     "c676c8ab443303e071ab695a2928c0c8469af1b69bf043c5ee9633a250c1c8e00d579d069145cdc8ba78613540368a9e44aa88c2d2d2bb2a",
     "3128dd3bff784bc0b6b1d35d072cedf0",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   rgba16_reference_check(
     animation.frames[0].image.to_rgba16().unwrap(),
     native_test_expand([
@@ -4016,7 +4016,7 @@ test "RGBA16 independent animation_matrix0_12bit_swapped_tracks" {
     "c676c8ab443303e071ab695a2928c0c8469af1b69bf043c5ee9633a250c1c8e00d579d069145cdc8ba78613540368a9e44aa88c2d2d2bb2a",
     "3128dd3bff784bc0b6b1d35d072cedf0",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   rgba16_reference_check(
     animation.frames[0].image.to_rgba16().unwrap(),
     native_test_expand([
@@ -4233,9 +4233,9 @@ test "RGBA16 independent static_matrix8_10bit" {
     "1c708282b7ce7878638c5e9375d5e394aaa898a4d81341b2f0c479b54e1ba4cf37e161c61e22caec7efdd7d728285f5f86196434a12fd57b",
     "cd35af44a236f9981452ea551d3e46b65b6e8267da44a3d300a28a",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -4365,7 +4365,7 @@ test "RGBA16 independent animation_matrix8_10bit" {
     "387be1c5ec57a7dc2e2505f0e9b1f393ed259a96191aa6155b7a1b5baf967794fd79c9c1447fa162966335f41f68b1284079cd644b8ce322",
     "3eb8d7ed0c01b46ec42263bd9973280620b40cf8ef0d3b46f873054e",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   rgba16_reference_check(
     animation.frames[0].image.to_rgba16().unwrap(),
     native_test_expand([
@@ -4559,9 +4559,9 @@ test "RGBA16 independent static_mono_matrix8_10bit" {
     "8e3780d1b200d55380db96001c70801aa600638c80cbb400aaa880a25f00f0c480ef6e0037e180da7d007efd80e26100861980de4300cd35",
     "80bb52001452801a62005b6e80367100a28a",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 16, 16)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 16, 16)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     16,
     16,
@@ -5022,9 +5022,9 @@ test "RGBA16 independent mono_8bit" {
     "fd00ffff80fdfd00ffff80fefe00ffff80fefe00ffff80fefe00ffff80fefe00ffff80fefe00ffff80fefe00ffff80fefe00ffff80fefe00",
     "ffff80fefe00ffff80fefe00ffff80fefe00ffff80fefe00ffff80fefe00ffff80fefe00ffff80fefe00ffff80fefea2ffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 64, 64)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 64, 64)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     64,
     64,
@@ -5489,9 +5489,9 @@ test "RGBA16 independent mono_10bit" {
     "ffff80fffe00ffff80fffe00ffff803fff00ffff803fff00ffff803fff00ffff803fff00ffff807fff00ffff807fff00ffff807fff00ffff",
     "807fff00ffff80bfff00ffff80bfff00ffff80bfff00ffff80bfff8affff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 64, 64)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 64, 64)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     64,
     64,
@@ -5956,9 +5956,9 @@ test "RGBA16 independent mono_12bit" {
     "ffff80fffe00ffff800fff00ffff801fff00ffff802fff00ffff803fff00ffff804fff00ffff805fff00ffff806fff00ffff807fff00ffff",
     "808fff00ffff809fff00ffff80afff00ffff80bfff00ffff80cfff00ffff80dfff00ffff80efff82ffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 64, 64)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 64, 64)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     64,
     64,
@@ -7789,9 +7789,9 @@ test "RGBA16 independent nclx709_422_10bit_2x2_odd_crop" {
     "ffff4de99f766eb3ffff8eec1adf79afb6ffffeef4fe7af9bfffff2ff73f7d3ac2fffffbfdd67e84cbffffffff1782c5ceffffffff668334",
     "d6ffffffffa68574d8ffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 98, 97)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 98, 97)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     98,
     97,
@@ -10043,9 +10043,9 @@ test "RGBA16 independent nclx709_444_12bit_2x2_odd_crop" {
     "68fdffff0000a1b8ffffffff9507dfb9ffffffff780eedb9ffffffff5b16fcbaffffffff3e1e0abcffffffff0b212618bdffffffff042e26",
     "beffffffffe73534bfffffffff",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 99, 97)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 99, 97)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     99,
     97,
@@ -11460,9 +11460,9 @@ test "RGBA16 independent alpha_grid_grid_12bit" {
     "5e89e38f78856180c58eea9688856c75cf83f48b98855b6cd077f283a885356fa97acc86b8859b6d22777d8cc885077a8e83e998d885257e",
     "83861ea2e885648cc2945db0f885",
   ])
-  rgba16_reference_check(avif_decode_rgba16(input).unwrap(), expected, 96, 98)
+  rgba16_reference_check(@moonav1.avif_decode_rgba16(input).unwrap(), expected, 96, 98)
   rgba16_reference_check(
-    avif_decode_native(input).unwrap().to_rgba16().unwrap(),
+    @moonav1.avif_decode_native(input).unwrap().to_rgba16().unwrap(),
     expected,
     96,
     98,

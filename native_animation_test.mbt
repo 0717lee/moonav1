@@ -4,7 +4,7 @@
 /// color; those cases check exact alpha, timing, metadata and rejection.
 
 ///|
-fn native_animation_timing(animation : AvifNativeAnimation) -> Unit raise {
+fn native_animation_timing(animation : @moonav1.AvifNativeAnimation) -> Unit raise {
   assert_eq(animation.timescale, 1000)
   assert_eq(animation.frames.length(), 3)
   for i in 0..<3 {
@@ -35,7 +35,7 @@ fn native_animation_timing(animation : AvifNativeAnimation) -> Unit raise {
 }
 
 ///|
-fn native_animation_ownership(animation : AvifNativeAnimation) -> Unit raise {
+fn native_animation_ownership(animation : @moonav1.AvifNativeAnimation) -> Unit raise {
   let next_color = animation.frames[1].image.color.planes[0].data[0]
   let selected = animation.frame_at(0).unwrap()
   selected.image.color.planes[0].data[0] = -1
@@ -154,7 +154,7 @@ test "native animation animation_matrix6_8bit" {
     "9b1db0f1a04e4d6d13bfeb03e88440a75d3ae0e2b7a5d4e2dba2b60af98ce53c868421991c79ce756f38ad2153d46520c17e6a20394bcbe6",
     "a1ad5ad5cb3deb37bfd3abd82624297fe487c9d9a058ade835c2247792613223fab44606f5fe84786feefd1bd30d0f30",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let colors = [
     native_test_expand([
@@ -403,7 +403,7 @@ test "native animation animation_matrix6_8bit_swapped_tracks" {
     "9b1db0f1a04e4d6d13bfeb03e88440a75d3ae0e2b7a5d4e2dba2b60af98ce53c868421991c79ce756f38ad2153d46520c17e6a20394bcbe6",
     "a1ad5ad5cb3deb37bfd3abd82624297fe487c9d9a058ade835c2247792613223fab44606f5fe84786feefd1bd30d0f30",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let colors = [
     native_test_expand([
@@ -652,7 +652,7 @@ test "native animation animation_matrix6_8bit_prem_targets_color" {
     "9b1db0f1a04e4d6d13bfeb03e88440a75d3ae0e2b7a5d4e2dba2b60af98ce53c868421991c79ce756f38ad2153d46520c17e6a20394bcbe6",
     "a1ad5ad5cb3deb37bfd3abd82624297fe487c9d9a058ade835c2247792613223fab44606f5fe84786feefd1bd30d0f30",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let colors = [
     native_test_expand([
@@ -928,7 +928,7 @@ test "native animation animation_matrix6_10bit" {
     "fee70e7ef309d19e9bfceca5f53c3591e168e8df0898cf04897b9ec621582886e58eb025b3898b56dd2f24250256e5232b057dd41f582b6e",
     "70",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let colors = [
     native_test_expand([
@@ -1216,7 +1216,7 @@ test "native animation animation_matrix6_12bit" {
     "b53616ee1fdd4bd272b4b05ed5fc3e841ba794bd467155359f6e3ea0519e232d321dedad7e614aa043f14ffb4b0f1d9adb2f4db9a94eac94",
     "51b30919d97938bfd68d6277fef3e90ce63778c7df8708005174ec7221568411477825045d76104e6be9af89",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let colors = [
     native_test_expand([
@@ -1511,7 +1511,7 @@ test "native animation animation_matrix0_10bit" {
     "c3d795f7a1940d18bc37cb049ec6e31f03e9b53048561248da20b725abf7e0464b358c233ea34557e7f4a4075be327ce7bae12ad9273c2ae",
     "633ec1385fdc471f495bf88759d46b978a7c7860c1ecd5058a7046dc997e2aedc93f21d3bf248ce6403465b9b51a8c",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let colors = [
     native_test_expand([
@@ -1797,7 +1797,7 @@ test "native animation animation_matrix0_12bit" {
     "c676c8ab443303e071ab695a2928c0c8469af1b69bf043c5ee9633a250c1c8e00d579d069145cdc8ba78613540368a9e44aa88c2d2d2bb2a",
     "3128dd3bff784bc0b6b1d35d072cedf0",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let colors = [
     native_test_expand([
@@ -2083,7 +2083,7 @@ test "native animation animation_matrix0_12bit_swapped_tracks" {
     "c676c8ab443303e071ab695a2928c0c8469af1b69bf043c5ee9633a250c1c8e00d579d069145cdc8ba78613540368a9e44aa88c2d2d2bb2a",
     "3128dd3bff784bc0b6b1d35d072cedf0",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let colors = [
     native_test_expand([
@@ -2368,7 +2368,7 @@ test "native animation animation_matrix8_10bit" {
     "387be1c5ec57a7dc2e2505f0e9b1f393ed259a96191aa6155b7a1b5baf967794fd79c9c1447fa162966335f41f68b1284079cd644b8ce322",
     "3eb8d7ed0c01b46ec42263bd9973280620b40cf8ef0d3b46f873054e",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let colors = [
     native_test_expand([
@@ -2582,7 +2582,7 @@ test "native animation alpha_sequence_8bit" {
     "646214cc1200323a300401057df846800400154b4cf9a42c2c60a37cceeb423e5c6bd46134513d2556ff0855a9baf4030e6f63bd79481569",
     "4066d6dd27567c3dbd5e",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let expected = [
     native_test_expand([
@@ -2701,7 +2701,7 @@ test "native animation alpha_sequence_8bit_swapped_tracks" {
     "646214cc1200323a300401057df846800400154b4cf9a42c2c60a37cceeb423e5c6bd46134513d2556ff0855a9baf4030e6f63bd79481569",
     "4066d6dd27567c3dbd5e",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let expected = [
     native_test_expand([
@@ -2820,7 +2820,7 @@ test "native animation alpha_sequence_8bit_alpha_timescale_2000" {
     "646214cc1200323a300401057df846800400154b4cf9a42c2c60a37cceeb423e5c6bd46134513d2556ff0855a9baf4030e6f63bd79481569",
     "4066d6dd27567c3dbd5e",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let expected = [
     native_test_expand([
@@ -2939,7 +2939,7 @@ test "native animation unassociated_alpha" {
     "646214cc1200323a300401057df846800400154b4cf9a42c2c60a37cceeb423e5c6bd46134513d2556ff0855a9baf4030e6f63bd79481569",
     "4066d6dd27567c3dbd5e",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   for frame in animation.frames {
     assert_true(frame.image.alpha is None)
@@ -3010,7 +3010,7 @@ test "native animation zero_master_id" {
     "646214cc1200323a300401057df846800400154b4cf9a42c2c60a37cceeb423e5c6bd46134513d2556ff0855a9baf4030e6f63bd79481569",
     "4066d6dd27567c3dbd5e",
   ])
-  assert_true(avif_decode_animation_native(input) is None)
+  assert_true(@moonav1.avif_decode_animation_native(input) is None)
 }
 
 ///|
@@ -3066,7 +3066,7 @@ test "native animation misaligned_alpha_time" {
     "646214cc1200323a300401057df846800400154b4cf9a42c2c60a37cceeb423e5c6bd46134513d2556ff0855a9baf4030e6f63bd79481569",
     "4066d6dd27567c3dbd5e",
   ])
-  assert_true(avif_decode_animation_native(input) is None)
+  assert_true(@moonav1.avif_decode_animation_native(input) is None)
 }
 
 ///|
@@ -3122,7 +3122,7 @@ test "native animation zero_alpha_duration" {
     "646214cc1200323a300401057df846800400154b4cf9a42c2c60a37cceeb423e5c6bd46134513d2556ff0855a9baf4030e6f63bd79481569",
     "4066d6dd27567c3dbd5e",
   ])
-  assert_true(avif_decode_animation_native(input) is None)
+  assert_true(@moonav1.avif_decode_animation_native(input) is None)
 }
 
 ///|
@@ -3178,7 +3178,7 @@ test "native animation alpha_depth_mismatch" {
     "646214cc1200323a300401057df846800400154b4cf9a42c2c60a37cceeb423e5c6bd46134513d2556ff0855a9baf4030e6f63bd79481569",
     "4066d6dd27567c3dbd5e",
   ])
-  assert_true(avif_decode_animation_native(input) is None)
+  assert_true(@moonav1.avif_decode_animation_native(input) is None)
 }
 
 ///|
@@ -3234,7 +3234,7 @@ test "native animation alpha_geometry_mismatch" {
     "646214cc1200323a300401057df846800400154b4cf9a42c2c60a37cceeb423e5c6bd46134513d2556ff0855a9baf4030e6f63bd79481569",
     "4066d6dd27567c3dbd5e",
   ])
-  assert_true(avif_decode_animation_native(input) is None)
+  assert_true(@moonav1.avif_decode_animation_native(input) is None)
 }
 
 ///|
@@ -3290,7 +3290,7 @@ test "native animation truncated_alpha_samples" {
     "646214cc1200323a300401057df846800400154b4cf9a42c2c60a37cceeb423e5c6bd46134513d2556ff0855a9baf4030e6f63bd79481569",
     "4066d6dd27567c3dbd5e",
   ])
-  assert_true(avif_decode_animation_native(input) is None)
+  assert_true(@moonav1.avif_decode_animation_native(input) is None)
 }
 
 ///|
@@ -3356,7 +3356,7 @@ test "native animation alpha_sequence_10bit" {
     "6f36d82bdffaa0afa0a26eb212003253300401057df846800400b6860f34f22ddce0907f58c619e9260975662536fc7f87d11f196225c6fe",
     "68310aa7ab07ba56c05643a9bd7cc6acafbff69c87831ae0fc6b2843dc1c92f0ad1f98134b852e6dc1c614",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let expected = [
     native_test_expand([
@@ -3485,7 +3485,7 @@ test "native animation alpha_sequence_10bit_swapped_tracks" {
     "6f36d82bdffaa0afa0a26eb212003253300401057df846800400b6860f34f22ddce0907f58c619e9260975662536fc7f87d11f196225c6fe",
     "68310aa7ab07ba56c05643a9bd7cc6acafbff69c87831ae0fc6b2843dc1c92f0ad1f98134b852e6dc1c614",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let expected = [
     native_test_expand([
@@ -3614,7 +3614,7 @@ test "native animation alpha_sequence_10bit_alpha_timescale_2000" {
     "6f36d82bdffaa0afa0a26eb212003253300401057df846800400b6860f34f22ddce0907f58c619e9260975662536fc7f87d11f196225c6fe",
     "68310aa7ab07ba56c05643a9bd7cc6acafbff69c87831ae0fc6b2843dc1c92f0ad1f98134b852e6dc1c614",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let expected = [
     native_test_expand([
@@ -3735,7 +3735,7 @@ test "native animation alpha_sequence_12bit" {
     "0aebbbdc8705006ce9e6214ff9685c07419f6bc9018fc07fe85024751be2bd44159a8fcd262724b2a5ddced1a9d477729559a904463e6dd5",
     "34aa2f1f988c20a0",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let expected = [
     native_test_expand([
@@ -3856,7 +3856,7 @@ test "native animation alpha_sequence_12bit_swapped_tracks" {
     "0aebbbdc8705006ce9e6214ff9685c07419f6bc9018fc07fe85024751be2bd44159a8fcd262724b2a5ddced1a9d477729559a904463e6dd5",
     "34aa2f1f988c20a0",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let expected = [
     native_test_expand([
@@ -3977,7 +3977,7 @@ test "native animation alpha_sequence_12bit_alpha_timescale_2000" {
     "0aebbbdc8705006ce9e6214ff9685c07419f6bc9018fc07fe85024751be2bd44159a8fcd262724b2a5ddced1a9d477729559a904463e6dd5",
     "34aa2f1f988c20a0",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let expected = [
     native_test_expand([
@@ -4113,7 +4113,7 @@ test "native animation nclx709_color444_alpha_8bit" {
     "08c99bb24531854716c52850d4134aa61eb299858c8d08a0b88cbc5e03ce6445f47a7c62e41f50fc8333d5d32151350aed6f1772ea909621",
     "f79eb02e31979d875025c37de2dc0491a76ff097726cdd1fb36fdb7cdb3e6f",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let expected = [
     native_test_expand([
@@ -4274,7 +4274,7 @@ test "native animation nclx709_color444_alpha_10bit" {
     "fa7c9d84e23a404f3ca8abadc420aeaa9ee956c66adcb24e25a5f12710dcaa2a970682c1237f464ea92338618e7557a9e2dfe67f21525e85",
     "a832f3e4002b85f2c2c7e3c234280c34b8d5aab5400c4e0c68572e2cb8b9d2b8475023",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let expected = [
     native_test_expand([
@@ -4437,7 +4437,7 @@ test "native animation nclx709_color444_alpha_12bit" {
     "90926ac538c7c189e010d4dafd1ff7a45d968cff05933370772574ccbbfa2f17d61d4645441761f92a2b23dba3a834078997ea65f602bc5d",
     "f0f8bfde53f6394ea65faa27f253f99dfee41f89c0",
   ])
-  let animation = avif_decode_animation_native(input).unwrap()
+  let animation = @moonav1.avif_decode_animation_native(input).unwrap()
   native_animation_timing(animation)
   let expected = [
     native_test_expand([
@@ -4635,14 +4635,14 @@ test "native animation rejects a corrupt later sample without partial output" {
     "c676c8ab443303e071ab695a2928c0c8469af1b69bf043c5ee9633a250c1c8e00d579d069145cdc8ba78613540368a9e44aa88c2d2d2bb2a",
     "3128dd3bff784bc0b6b1d35d072cedf0",
   ])
-  let descriptor = avif_animation_descriptor(input).unwrap()
+  let descriptor = @moonav1.avif_animation_descriptor(input).unwrap()
   assert_eq(descriptor.frames.length(), 3)
-  let valid = avif_decode_animation_native(input).unwrap()
+  let valid = @moonav1.avif_decode_animation_native(input).unwrap()
   let original = valid.frames[0].image.color.planes[0].data[0]
   input[descriptor.frames[2].offset] = 0xff
-  assert_true(avif_decode_animation_native(input) is None)
-  assert_true(avif_decode_animation(input) is None)
+  assert_true(@moonav1.avif_decode_animation_native(input) is None)
+  assert_true(@moonav1.avif_decode_animation(input) is None)
   assert_eq(valid.frames[0].image.color.planes[0].data[0], original)
-  assert_true(avif_decode_animation_native([]) is None)
-  assert_true(avif_decode_animation_native([0x00, 0x00, 0x00]) is None)
+  assert_true(@moonav1.avif_decode_animation_native([]) is None)
+  assert_true(@moonav1.avif_decode_animation_native([0x00, 0x00, 0x00]) is None)
 }

@@ -18,7 +18,7 @@ fn container_crc32(data : Array[Byte]) -> UInt {
 }
 
 ///|
-fn container_native_crc(frame : Av1NativeFrame) -> UInt {
+fn container_native_crc(frame : @moonav1.Av1NativeFrame) -> UInt {
   let bytes : Array[Byte] = []
   for plane in frame.planes {
     for sample in plane.data {
@@ -5655,9 +5655,9 @@ let container_webm : Array[Byte] = [
 
 ///|
 test "container prefix preserves independent native presentations" {
-  assert_true(av1_frame_info(container_source_obu) is None)
-  let decoder = av1_video_decoder()
-  let frames = av1_video_decode_temporal_unit_native(
+  assert_true(@moonav1.av1_frame_info(container_source_obu) is None)
+  let decoder = @moonav1.av1_video_decoder()
+  let frames = @moonav1.av1_video_decode_temporal_unit_native(
     decoder, container_source_obu,
   ).unwrap()
   let expected = [
@@ -5672,11 +5672,11 @@ test "container prefix preserves independent native presentations" {
 
 ///|
 test "independent CFR sequence header and pixels" {
-  let sequence = av1_sequence_info(container_cfr_obu).unwrap()
+  let sequence = @moonav1.av1_sequence_info(container_cfr_obu).unwrap()
   assert_true(sequence.equal_picture_interval)
   assert_false(sequence.decoder_model_info_present)
-  let frames = av1_video_decode_temporal_unit_native(
-    av1_video_decoder(),
+  let frames = @moonav1.av1_video_decode_temporal_unit_native(
+    @moonav1.av1_video_decoder(),
     container_cfr_obu,
   ).unwrap()
   let expected = [
@@ -5690,14 +5690,14 @@ test "independent CFR sequence header and pixels" {
 }
 
 ///|
-fn container_packet_crc(packet : Av1Packet) -> UInt {
+fn container_packet_crc(packet : @moonav1.Av1Packet) -> UInt {
   container_crc32(packet.data)
 }
 
 ///|
 fn container_track_check(
-  track : Av1DemuxedTrack,
-  expected_format : Av1ContainerFormat,
+  track : @moonav1.Av1DemuxedTrack,
+  expected_format : @moonav1.Av1ContainerFormat,
   pts : Array[Int64],
   dts : Array[Int64?],
   durations : Array[Int64?],
@@ -5715,7 +5715,7 @@ fn container_track_check(
 
 ///|
 test "demux ivf packet bytes and timestamps" {
-  let track = av1_demux_ivf(container_ivf).unwrap()
+  let track = @moonav1.av1_demux_ivf(container_ivf).unwrap()
   container_track_check(
     track,
     Ivf,
@@ -5733,7 +5733,7 @@ test "demux ivf packet bytes and timestamps" {
 
 ///|
 test "demux mp4 packet bytes and timestamps" {
-  let track = av1_demux_mp4(container_mp4).unwrap()
+  let track = @moonav1.av1_demux_mp4(container_mp4).unwrap()
   container_track_check(
     track,
     Mp4,
@@ -5767,7 +5767,7 @@ test "demux mp4 packet bytes and timestamps" {
 
 ///|
 test "demux fragmented_mp4 packet bytes and timestamps" {
-  let track = av1_demux_mp4(container_fragmented_mp4).unwrap()
+  let track = @moonav1.av1_demux_mp4(container_fragmented_mp4).unwrap()
   container_track_check(
     track,
     Mp4,
@@ -5801,7 +5801,7 @@ test "demux fragmented_mp4 packet bytes and timestamps" {
 
 ///|
 test "demux webm packet bytes and timestamps" {
-  let track = av1_demux_webm(container_webm).unwrap()
+  let track = @moonav1.av1_demux_webm(container_webm).unwrap()
   container_track_check(
     track,
     WebM,
@@ -5829,7 +5829,7 @@ test "demux webm packet bytes and timestamps" {
 
 ///|
 test "container decoder ivf native CRC, timestamps, reset and ownership" {
-  let decoder = Av1ContainerDecoder::new(container_ivf).unwrap()
+  let decoder = @moonav1.Av1ContainerDecoder::new(container_ivf).unwrap()
   assert_eq(decoder.format(), Ivf)
   assert_eq(decoder.packet_count(), 8)
   let expected_indices = [0L, 1L, 2L, 3L, 4L, 5L, 6L, 7L]
@@ -5871,7 +5871,7 @@ test "container decoder ivf native CRC, timestamps, reset and ownership" {
 
 ///|
 test "container decoder mp4 native CRC, timestamps, reset and ownership" {
-  let decoder = Av1ContainerDecoder::new(container_mp4).unwrap()
+  let decoder = @moonav1.Av1ContainerDecoder::new(container_mp4).unwrap()
   assert_eq(decoder.format(), Mp4)
   assert_eq(decoder.packet_count(), 8)
   let expected_indices = [0L, 1L, 2L, 3L, 4L, 5L, 6L, 7L]
@@ -5920,7 +5920,7 @@ test "container decoder mp4 native CRC, timestamps, reset and ownership" {
 
 ///|
 test "container decoder fragmented_mp4 native CRC, timestamps, reset and ownership" {
-  let decoder = Av1ContainerDecoder::new(container_fragmented_mp4).unwrap()
+  let decoder = @moonav1.Av1ContainerDecoder::new(container_fragmented_mp4).unwrap()
   assert_eq(decoder.format(), Mp4)
   assert_eq(decoder.packet_count(), 8)
   let expected_indices = [0L, 1L, 2L, 3L, 4L, 5L, 6L, 7L]
@@ -5969,7 +5969,7 @@ test "container decoder fragmented_mp4 native CRC, timestamps, reset and ownersh
 
 ///|
 test "container decoder webm native CRC, timestamps, reset and ownership" {
-  let decoder = Av1ContainerDecoder::new(container_webm).unwrap()
+  let decoder = @moonav1.Av1ContainerDecoder::new(container_webm).unwrap()
   assert_eq(decoder.format(), WebM)
   assert_eq(decoder.packet_count(), 8)
   let expected_indices = [0L, 1L, 2L, 3L, 4L, 5L, 6L, 7L]
@@ -6021,9 +6021,9 @@ test "container decoder webm native CRC, timestamps, reset and ownership" {
 
 ///|
 test "auto demux retains ordinary MP4 edits and fragmented media timeline" {
-  let ordinary = av1_demux(container_mp4).unwrap()
+  let ordinary = @moonav1.av1_demux(container_mp4).unwrap()
   assert_true(ordinary.movie_timescale is Some(_))
   assert_true(ordinary.edits.length() > 0)
-  let fragmented = av1_demux(container_fragmented_mp4).unwrap()
+  let fragmented = @moonav1.av1_demux(container_fragmented_mp4).unwrap()
   assert_eq(fragmented.edits.length(), 0)
 }
