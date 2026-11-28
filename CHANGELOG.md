@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.3 — 2026-11-28
+
+### Changed
+
+- Resolve every `moon check --deny-warn` diagnostic: drop the 35 duplicated
+  default CDF tables (the `*_cdfs()` factories remain the single source), move
+  white-box-only reference helpers into `_wbtest.mbt`, and qualify black-box
+  test imports with `@moonav1`.
+- No public interface changes on native, JavaScript or wasm-gc.
+
+### Validation
+
+- Three-backend `moon check --deny-warn`: 0 warnings; 1645/1645 tests pass on
+  native, JavaScript and wasm-gc.
+- `moon info` reports no interface drift on all three targets.
+
 ## 0.2.2 — 2026-11-26
 
 ### Changed
