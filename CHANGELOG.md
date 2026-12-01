@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.2.4 — 2026-12-01
+
+### Added
+
+- `--verify-only` correctness runs for the `api`, `large` and `stream`
+  benchmark suites, building release artifacts and running embedded checks
+  without timing.
+- Machine-readable benchmark and verification reports with fixture metadata,
+  toolchain and source identity, executable hashes, sampling policy, timing
+  boundaries, per-process medians and nearest-rank p95.
+- Windows extended-length and UNC artifact-path normalization in the benchmark
+  runner.
+
+### Changed
+
+- Extend the benchmark harnesses with artifact preservation through
+  `--build-only`, alternating baseline/current measurements through
+  `--compare-with`, and aggregate median/p95 reporting.
+- Document the 2026-12-01 Windows local performance baseline for API,
+  512x384 large-image and 640x360/320x180 video workloads. Three process samples
+  were collected per target; for example, AV1 8-bit 512x384 native decode
+  medians are 87.55/84.00/40.84 ms on native/JavaScript/wasm-gc. These are local
+  observations, not cross-machine claims; see [performance](docs/PERFORMANCE.md).
+- No decoding-core or public interface changes; this release updates
+  benchmarking, reporting and documentation only.
+
+### Validation
+
+- Three-backend `moon check --deny-warn`: 0 warnings; 1645/1645 tests pass on
+  native, JavaScript and wasm-gc.
+- `moon info` reports no interface drift on all three targets.
+
 ## 0.2.3 — 2026-11-28
 
 ### Changed

@@ -1,17 +1,17 @@
 ///|
 struct StreamFixture {
   name : String
-  width : Int
-  height : Int
-  depth : Int
-  frames : Int
-  primaries : Int
-  transfer : Int
-  matrix : Int
+  width : Int32
+  height : Int32
+  depth : Int32
+  frames : Int32
+  primaries : Int32
+  transfer : Int32
+  matrix : Int32
   full : Bool
   units : Array[Array[Byte]]
   avif : Array[Byte]?
-  reference : (Int) -> Array[Int]
+  reference : (Int32) -> Array[Int32]
 }
 
 ///|
@@ -27,7 +27,7 @@ fn require(condition : Bool, message : String) -> Unit {
 fn verify_frame(
   frame : @moonav1.Av1NativeFrame,
   fixture : StreamFixture,
-  index : Int,
+  index : Int32,
 ) -> Unit {
   require(
     frame.width == fixture.width &&
@@ -71,7 +71,7 @@ fn verify_frame(
 fn reference_samples(
   decoder : @moonav1.Av1VideoDecoder,
   fixture : StreamFixture,
-) -> Int {
+) -> Int32 {
   let map = decoder.map
   require(
     map.slots.length() == 8 && map.saved_segment_ids.length() == 8,
@@ -110,7 +110,7 @@ fn reference_samples(
 ///|
 /// Keep one caller-owned picture, verify each later picture then release it.
 /// Altering later output samples must not affect references or the saved frame.
-fn verify_stream(fixture : StreamFixture, batch? : Int = 1) -> Int {
+fn verify_stream(fixture : StreamFixture, batch~ : Int32 = 1) -> Int32 {
   let decoder = @moonav1.av1_video_decoder()
   let mut index = 0
   let mut peak = 0
@@ -166,7 +166,7 @@ fn verify_stream(fixture : StreamFixture, batch? : Int = 1) -> Int {
 
 ///|
 /// Decode and consume each returned picture without accumulating the sequence.
-fn decode_stream(fixture : StreamFixture) -> Int {
+fn decode_stream(fixture : StreamFixture) -> Int32 {
   let decoder = @moonav1.av1_video_decoder()
   let mut count = 0
   for unit in fixture.units {
@@ -174,6 +174,158 @@ fn decode_stream(fixture : StreamFixture) -> Int {
     count += frames.length()
   }
   count
+}
+
+///|
+fn decode_stream_rgba8(fixture : StreamFixture) -> Int32 {
+  let decoder = @moonav1.av1_video_decoder()
+  let mut count = 0
+  for unit in fixture.units {
+    let frames = @moonav1.av1_video_decode_temporal_unit(decoder, unit).unwrap()
+    count += frames.length()
+  }
+  count
+}
+
+///|
+fn decode_stream_frames(
+  fixture : StreamFixture,
+) -> Array[@moonav1.Av1NativeFrame] {
+  let decoder = @moonav1.av1_video_decoder()
+  let frames = []
+  for unit in fixture.units {
+    let output = @moonav1.av1_video_decode_temporal_unit_native(decoder, unit).unwrap()
+    for frame in output {
+      frames.push(frame)
+    }
+  }
+  frames
+}
+
+///|
+fn convert_frames_rgba16(
+  frames : Array[@moonav1.Av1NativeFrame],
+) -> Array[@moonav1.Image16] {
+  let converted = []
+  for frame in frames {
+    converted.push(frame.to_rgba16().unwrap())
+  }
+  converted
+}
+
+///|
+fn verify_rgba8_shape(image : @moonav1.Image, fixture : StreamFixture) -> Unit {
+  require(
+    image.width == fixture.width &&
+    image.height == fixture.height &&
+    image.data.length() == fixture.width * fixture.height * 4,
+    "RGBA8 shape mismatch: \{fixture.name}",
+  )
+}
+
+///|
+fn verify_rgba16_shape(
+  image : @moonav1.Image16,
+  fixture : StreamFixture,
+) -> Unit {
+  require(
+    image.width == fixture.width &&
+    image.height == fixture.height &&
+    image.data.length() == fixture.width * fixture.height * 4,
+    "RGBA16 shape mismatch: \{fixture.name}",
+  )
+}
+
+///|
+fn verify_rgba16_equal(
+  actual : @moonav1.Image16,
+  expected : @moonav1.Image16,
+  fixture : StreamFixture,
+) -> Unit {
+  verify_rgba16_shape(actual, fixture)
+  verify_rgba16_shape(expected, fixture)
+  for i in 0..<expected.data.length() {
+    require(
+      actual.data[i] == expected.data[i],
+      "RGBA16 stage mismatch: \{fixture.name}, sample \{i}",
+    )
+  }
+}
+
+///|
+fn verify_stream_rgba8(fixture : StreamFixture) -> Unit {
+  let decoder = @moonav1.av1_video_decoder()
+  let mut count = 0
+  for unit in fixture.units {
+    let frames = @moonav1.av1_video_decode_temporal_unit(decoder, unit).unwrap()
+    count += frames.length()
+    for frame in frames {
+      verify_rgba8_shape(frame, fixture)
+    }
+  }
+  require(
+    count == fixture.frames,
+    "RGBA8 presentation count mismatch: \{fixture.name}",
+  )
+}
+
+///|
+fn verify_converted_frames(
+  frames : Array[@moonav1.Av1NativeFrame],
+  fixture : StreamFixture,
+) -> Unit {
+  let converted = convert_frames_rgba16(frames)
+  require(
+    converted.length() == fixture.frames,
+    "Converted presentation count mismatch: \{fixture.name}",
+  )
+  for frame in converted {
+    verify_rgba16_shape(frame, fixture)
+  }
+}
+
+///|
+fn verify_avif_stages(fixture : StreamFixture, bytes : Array[Byte]) -> Unit {
+  let native = @moonav1.avif_decode_native(bytes).unwrap()
+  let rgba8 = @moonav1.avif_decode(bytes).unwrap()
+  let rgba16 = @moonav1.avif_decode_rgba16(bytes).unwrap()
+  let converted = native.to_rgba16().unwrap()
+  verify_rgba8_shape(rgba8, fixture)
+  verify_rgba16_equal(converted, rgba16, fixture)
+}
+
+///|
+fn verify_video_stages(fixture : StreamFixture) -> Unit {
+  let native_frames = decode_stream_frames(fixture)
+  require(
+    native_frames.length() == fixture.frames,
+    "Native presentation count mismatch: \{fixture.name}",
+  )
+  verify_stream_rgba8(fixture)
+  verify_converted_frames(native_frames, fixture)
+}
+
+///|
+fn benchmark_avif_conversion(
+  bench : @bench.Bench,
+  fixture : StreamFixture,
+  bytes : Array[Byte],
+) -> Unit {
+  let native = @moonav1.avif_decode_native(bytes).unwrap()
+  bench.bench(name="\{fixture.name}/convert_native_to_rgba16", count=5, () => {
+    bench.keep(native.to_rgba16().unwrap())
+  })
+}
+
+///|
+fn benchmark_video_conversion(
+  bench : @bench.Bench,
+  fixture : StreamFixture,
+) -> Unit {
+  let native_frames = decode_stream_frames(fixture)
+  bench.bench(name="\{fixture.name}/convert_stream_rgba16", count=5, () => {
+    bench.keep(convert_frames_rgba16(native_frames))
+  })
 }
 
 ///|
@@ -188,48 +340,71 @@ fn main {
       continue
     }
     let peak = verify_stream(fixture)
-    if verify_only {
-      println(
-        "Verified \{fixture.name}: \{fixture.frames} frame(s), exact native pixels; peak slot samples=\{peak}",
-      )
-      continue
-    }
     match fixture.avif {
-      Some(bytes) =>
-        bench.bench(name="\{fixture.name}/decode_avif_native", count=5, () => {
-          bench.keep(@moonav1.avif_decode_native(bytes).unwrap())
-        })
-      None => {
-        bench.bench(name="\{fixture.name}/decode_stream_native", count=5, () => {
-          bench.keep(decode_stream(fixture))
-        })
-        // The saved stream's fourth unit is an inter show-existing header.
-        // Repeating it leaves the reference state intact and isolates output
-        // preparation from prediction, inverse transforms and loop filters.
-        let decoder = @moonav1.av1_video_decoder()
-        for i in 0..<4 {
-          let output = @moonav1.av1_video_decode_temporal_unit_native(
-            decoder,
-            fixture.units[i],
-          ).unwrap()
-          require(output.length() == 1, "Expected one replay preparation frame")
-          verify_frame(output[0], fixture, i)
-        }
-        let replay = fixture.units[3]
-        require(
-          replay == [b'\x12', b'\x00', b'\x1a', b'\x01', b'\xa8'],
-          "Replay fixture changed",
-        )
-        verify_frame(
-          @moonav1.av1_video_decode_temporal_unit_native(decoder, replay).unwrap()[0],
-          fixture,
-          3,
-        )
-        bench.bench(name="\{fixture.name}/present_existing_native", count=5, () => {
-          bench.keep(
-            @moonav1.av1_video_decode_temporal_unit_native(decoder, replay).unwrap(),
+      Some(bytes) => {
+        verify_avif_stages(fixture, bytes)
+        if verify_only {
+          println(
+            "Verified \{fixture.name}: \{fixture.frames} frame(s), exact native pixels and RGBA16 stages; peak slot samples=\{peak}",
           )
-        })
+        } else {
+          bench.bench(name="\{fixture.name}/decode_avif_native", count=5, () => {
+            bench.keep(@moonav1.avif_decode_native(bytes).unwrap())
+          })
+          benchmark_avif_conversion(bench, fixture, bytes)
+          bench.bench(name="\{fixture.name}/decode_avif_rgba8", count=5, () => {
+            bench.keep(@moonav1.avif_decode(bytes).unwrap())
+          })
+          bench.bench(name="\{fixture.name}/decode_avif_rgba16", count=5, () => {
+            bench.keep(@moonav1.avif_decode_rgba16(bytes).unwrap())
+          })
+        }
+      }
+      None => {
+        verify_video_stages(fixture)
+        if verify_only {
+          println(
+            "Verified \{fixture.name}: \{fixture.frames} frame(s), exact native pixels and RGBA16 conversion; peak slot samples=\{peak}",
+          )
+        } else {
+          bench.bench(name="\{fixture.name}/decode_stream_native", count=5, () => {
+            bench.keep(decode_stream(fixture))
+          })
+          bench.bench(name="\{fixture.name}/decode_stream_rgba8", count=5, () => {
+            bench.keep(decode_stream_rgba8(fixture))
+          })
+          benchmark_video_conversion(bench, fixture)
+          // The saved stream's fourth unit is an inter show-existing header.
+          // Repeating it leaves the reference state intact and isolates output
+          // preparation from prediction, inverse transforms and loop filters.
+          let decoder = @moonav1.av1_video_decoder()
+          for i in 0..<4 {
+            let output = @moonav1.av1_video_decode_temporal_unit_native(
+              decoder,
+              fixture.units[i],
+            ).unwrap()
+            require(
+              output.length() == 1,
+              "Expected one replay preparation frame",
+            )
+            verify_frame(output[0], fixture, i)
+          }
+          let replay = fixture.units[3]
+          require(
+            replay == [b'\x12', b'\x00', b'\x1a', b'\x01', b'\xa8'],
+            "Replay fixture changed",
+          )
+          verify_frame(
+            @moonav1.av1_video_decode_temporal_unit_native(decoder, replay).unwrap()[0],
+            fixture,
+            3,
+          )
+          bench.bench(name="\{fixture.name}/present_existing_native", count=5, () => {
+            bench.keep(
+              @moonav1.av1_video_decode_temporal_unit_native(decoder, replay).unwrap(),
+            )
+          })
+        }
       }
     }
   }

@@ -33,6 +33,7 @@ fn benchmark_into(
   image : @moonav1.AvifNativeImage,
   fixture : Fixture,
   frame : Int,
+  enabled : Bool,
 ) -> Unit {
   let stride = fixture.width * 4 + 8
   let buffer : FixedArray[UInt16] = FixedArray::make(
@@ -51,15 +52,18 @@ fn benchmark_into(
       }
     }
   }
-  bench.bench(name="\{fixture.name}/convert_rgba16_into", () => {
-    image.to_rgba16_into(buffer, stride, offset=3).unwrap()
-    bench.keep(buffer)
-  })
+  if enabled {
+    bench.bench(name="\{fixture.name}/convert_rgba16_into", () => {
+      image.to_rgba16_into(buffer, stride, offset=3).unwrap()
+      bench.keep(buffer)
+    })
+  }
 }
 
 ///|
 fn main {
   let bench = @bench.Bench()
+  let verify_only = @env.args().contains("--verify-only")
   for fixture in fixtures() {
     if fixture.references.length() > 1 {
       let animation = @moonav1.avif_decode_animation_native(fixture.input).unwrap()
@@ -69,39 +73,55 @@ fn main {
       for i in 0..<animation.frames.length() {
         verify(animation.frames[i].image.to_rgba16().unwrap(), fixture, i)
       }
-      bench.bench(name="\{fixture.name}/decode_native", () => {
-        bench.keep(
-          @moonav1.avif_decode_animation_native(fixture.input).unwrap(),
-        )
-      })
-      bench.bench(name="\{fixture.name}/decode_rgba8", () => {
-        bench.keep(@moonav1.avif_decode_animation(fixture.input).unwrap())
-      })
+      if !verify_only {
+        bench.bench(name="\{fixture.name}/decode_native", () => {
+          bench.keep(
+            @moonav1.avif_decode_animation_native(fixture.input).unwrap(),
+          )
+        })
+        bench.bench(name="\{fixture.name}/decode_rgba8", () => {
+          bench.keep(@moonav1.avif_decode_animation(fixture.input).unwrap())
+        })
+      }
       let image = animation.frames[1].image
-      bench.bench(name="\{fixture.name}/convert_rgba16_frame1", () => {
-        bench.keep(image.to_rgba16().unwrap())
-      })
-      benchmark_into(bench, image, fixture, 1)
+      if !verify_only {
+        bench.bench(name="\{fixture.name}/convert_rgba16_frame1", () => {
+          bench.keep(image.to_rgba16().unwrap())
+        })
+      }
+      benchmark_into(bench, image, fixture, 1, !verify_only)
+      if verify_only {
+        println("Verified \{fixture.name}: \{fixture.references.length()} frame(s)")
+      }
     } else {
       let image = @moonav1.avif_decode_native(fixture.input).unwrap()
       verify(image.to_rgba16().unwrap(), fixture, 0)
       if fixture.decode {
         verify(@moonav1.avif_decode_rgba16(fixture.input).unwrap(), fixture, 0)
-        bench.bench(name="\{fixture.name}/decode_native", () => {
-          bench.keep(@moonav1.avif_decode_native(fixture.input).unwrap())
-        })
-        bench.bench(name="\{fixture.name}/decode_rgba8", () => {
-          bench.keep(@moonav1.avif_decode(fixture.input).unwrap())
-        })
-        bench.bench(name="\{fixture.name}/decode_rgba16", () => {
-          bench.keep(@moonav1.avif_decode_rgba16(fixture.input).unwrap())
+        if !verify_only {
+          bench.bench(name="\{fixture.name}/decode_native", () => {
+            bench.keep(@moonav1.avif_decode_native(fixture.input).unwrap())
+          })
+          bench.bench(name="\{fixture.name}/decode_rgba8", () => {
+            bench.keep(@moonav1.avif_decode(fixture.input).unwrap())
+          })
+          bench.bench(name="\{fixture.name}/decode_rgba16", () => {
+            bench.keep(@moonav1.avif_decode_rgba16(fixture.input).unwrap())
+          })
+        }
+      }
+      if !verify_only {
+        bench.bench(name="\{fixture.name}/convert_rgba16", () => {
+          bench.keep(image.to_rgba16().unwrap())
         })
       }
-      bench.bench(name="\{fixture.name}/convert_rgba16", () => {
-        bench.keep(image.to_rgba16().unwrap())
-      })
-      benchmark_into(bench, image, fixture, 0)
+      benchmark_into(bench, image, fixture, 0, !verify_only)
+      if verify_only {
+        println("Verified \{fixture.name}: 1 frame(s)")
+      }
     }
   }
-  println(bench.dump_summaries())
+  if !verify_only {
+    println(bench.dump_summaries())
+  }
 }

@@ -82,8 +82,10 @@ fn stream_fixture_{index}() -> StreamFixture {{
     matrix: {metadata['matrix_coefficients']}, full: {str(bool(metadata['color_range'])).lower()},
     avif: {avif}, reference: stream_reference_{index} }}
 }}''')
-    return subprocess.run(['moonfmt', '-'], input='\n'.join(lines), capture_output=True,
-                          text=True, encoding='utf-8', check=True).stdout
+    formatted = subprocess.run(['moonfmt', '-'], input='\n'.join(lines), capture_output=True,
+                               text=True, encoding='utf-8', check=True).stdout
+    # Reference arrays use the package's public Int contract.
+    return formatted.replace('Int32', 'Int')
 
 
 def main():

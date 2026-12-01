@@ -45,8 +45,10 @@ def generate():
             width: {case['width']}, height: {case['height']},
             references: [{references}], decode: {str(decode).lower()} }},''')
     result.append(']\n}\n')
-    return subprocess.run(['moonfmt', '-'], input='\n'.join(result),
-                          text=True, encoding='utf-8', capture_output=True, check=True).stdout
+    formatted = subprocess.run(['moonfmt', '-'], input='\n'.join(result),
+                               text=True, encoding='utf-8', capture_output=True, check=True).stdout
+    # Reference arrays use the package's public Int contract.
+    return formatted.replace('Int32', 'Int')
 
 
 def main():
