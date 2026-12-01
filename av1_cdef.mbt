@@ -140,45 +140,52 @@ fn av1_cdef_filter_blocks(
 /// A CDEF block is 8x8 luma pixels, so a subsampled chroma block is
 /// (8 >> sub_x) by (8 >> sub_y) chroma pixels and still maps one-to-one onto
 /// the luma 8x8 parameter grid.
-fn av1_cdef_filter_native_blocks(
+fn av1_cdef_filter_native_block(
+  plane : Array[Int],
+  out : Array[Int],
   width : Int,
   height : Int,
-  plane : Array[Int],
-  params : Array[Av1CdefNativeParams],
-  bit_depth : Int,
+  x0 : Int,
+  y0 : Int,
   block_w : Int,
   block_h : Int,
-) -> Array[Int] {
-  let blocks_x = (width + block_w - 1) / block_w
-  let out = plane.copy()
-  let shift = bit_depth - 8
-  for y in 0..<height {
-    for x in 0..<width {
-      let p = params[y / block_h * blocks_x + x / block_w]
-      let pri = p.primary_strength
-      let sec = p.secondary_strength
-      if pri == 0 && sec == 0 {
+  p : Av1CdefNativeParams,
+  shift : Int,
+) -> Unit {
+  let pri = p.primary_strength
+  let sec = p.secondary_strength
+  if pri == 0 && sec == 0 {
+    return
+  }
+  let direction = p.direction
+  let damping = p.damping
+  let primary_weight = if ((p.primary_strength >> shift) & 1) != 0 { 3 } else { 0 }
+  for y in y0..<(y0 + block_h) {
+    if y >= height {
+      continue
+    }
+    for x in x0..<(x0 + block_w) {
+      if x >= width {
         continue
       }
-      let damping = p.damping
       let center = plane[y * width + x]
       let mut sum = 0
       let mut minimum = center
       let mut maximum = center
       for distance in 1..<3 {
         for branch in 0..<3 {
-          let direction = if branch == 0 {
-            p.direction
+          let tap_direction = if branch == 0 {
+            direction
           } else if branch == 1 {
-            (p.direction + 2) & 7
+            (direction + 2) & 7
           } else {
-            (p.direction + 6) & 7
+            (direction + 6) & 7
           }
-          let (dx, dy) = av1_cdef_offset(direction, distance)
+          let (dx, dy) = av1_cdef_offset(tap_direction, distance)
           let strength = if branch == 0 { pri } else { sec }
           let weight = if branch == 0 {
-            if ((p.primary_strength >> shift) & 1) != 0 {
-              3
+            if primary_weight != 0 {
+              primary_weight
             } else if distance == 1 {
               4
             } else {
@@ -216,6 +223,50 @@ fn av1_cdef_filter_native_blocks(
       } else {
         filtered
       }
+    }
+  }
+}
+
+//|
+/// Internal kernel; callers validate geometry, samples and parameter counts.
+/// All taps read the immutable source plane, including across 64x64 regions.
+fn av1_cdef_filter_native_blocks(
+  width : Int,
+  height : Int,
+  plane : Array[Int],
+  params : Array[Av1CdefNativeParams],
+  bit_depth : Int,
+  block_w : Int,
+  block_h : Int,
+) -> Array[Int] {
+  let blocks_x = (width + block_w - 1) / block_w
+  let blocks_y = (height + block_h - 1) / block_h
+  let out = plane.copy()
+  let shift = bit_depth - 8
+  let mut active = false
+  for p in params {
+    if p.primary_strength != 0 || p.secondary_strength != 0 {
+      active = true
+      break
+    }
+  }
+  if !active {
+    return out
+  }
+  for by in 0..<blocks_y {
+    for bx in 0..<blocks_x {
+      av1_cdef_filter_native_block(
+        plane,
+        out,
+        width,
+        height,
+        bx * block_w,
+        by * block_h,
+        block_w,
+        block_h,
+        params[by * blocks_x + bx],
+        shift,
+      )
     }
   }
   out

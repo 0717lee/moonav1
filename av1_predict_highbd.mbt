@@ -28,6 +28,16 @@ pub fn av1_yuv_highbd_to_rgba(
   color_primaries? : Int = 2,
   transfer_characteristics? : Int = 2,
 ) -> Image? {
+  let sub_x = if subsampling_x { 1 } else { 0 }
+  let sub_y = if subsampling_y { 1 } else { 0 }
+  let cw = (width + (1 << sub_x) - 1) >> sub_x
+  let ch = (height + (1 << sub_y) - 1) >> sub_y
+  if width <= 0 || height <= 0 ||
+    y.length() != width * height ||
+    u.length() != cw * ch ||
+    v.length() != cw * ch {
+    return None
+  }
   av1_yuv_highbd_to_rgba_core(
     width,
     height,
@@ -62,6 +72,9 @@ fn av1_yuv_highbd_to_rgba_core(
   transfer_characteristics? : Int = 2,
   native_alpha? : Array[Int]? = None,
   monochrome? : Bool = false,
+  y_stride? : Int = 0,
+  u_stride? : Int = 0,
+  v_stride? : Int = 0,
 ) -> Image? {
   if (bit_depth != 8 && bit_depth != 10 && bit_depth != 12) ||
     width <= 0 ||
@@ -78,8 +91,12 @@ fn av1_yuv_highbd_to_rgba_core(
   let sub_y = if subsampling_y { 1 } else { 0 }
   let cw = (width + (1 << sub_x) - 1) >> sub_x
   let ch = (height + (1 << sub_y) - 1) >> sub_y
-  if y.length() != width * height ||
-    (!monochrome && (u.length() != cw * ch || v.length() != cw * ch)) {
+  let ys = if y_stride == 0 { width } else { y_stride }
+  let us = if u_stride == 0 { cw } else { u_stride }
+  let vs = if v_stride == 0 { cw } else { v_stride }
+  if ys < width || us < cw || vs < cw ||
+    y.length() < ys * height ||
+    (!monochrome && (u.length() < us * ch || v.length() < vs * ch)) {
     return None
   }
   // Keep coded precision through the matrix conversion. Narrowing each
@@ -152,8 +169,9 @@ fn av1_yuv_highbd_to_rgba_core(
   }
   for yy in 0..<height {
     for xx in 0..<width {
-      let yi = yy * width + xx
-      let ci = (yy >> sub_y) * cw + (xx >> sub_x)
+      let yi = yy * ys + xx
+      let ci = (yy >> sub_y) * us + (xx >> sub_x)
+      let vi = (yy >> sub_y) * vs + (xx >> sub_x)
       let y0 = normalize(y[yi], black, luma_range)
       let (r, g, b) = if monochrome {
         (y0, y0, y0)
@@ -161,14 +179,14 @@ fn av1_yuv_highbd_to_rgba_core(
         // Identity stores G in Y, B in U and R in V; all three are RGB-range
         // components, so neither chroma centering nor 224 scaling applies.
         (
-          normalize(v[ci], black, luma_range),
+          normalize(v[vi], black, luma_range),
           y0,
           normalize(u[ci], black, luma_range),
         )
       } else if scalar_float && matrix_coefficients == 8 {
         let yy = Float::from_double(y0)
         let cg = Float::from_double(normalize(u[ci], midpoint, chroma_range))
-        let co = Float::from_double(normalize(v[ci], midpoint, chroma_range))
+        let co = Float::from_double(normalize(v[vi], midpoint, chroma_range))
         let t = yy - cg
         ((t + co).to_double(), (yy + cg).to_double(), (t - co).to_double())
       } else {
@@ -176,7 +194,7 @@ fn av1_yuv_highbd_to_rgba_core(
           av1_color_rgb(
             y0,
             (clamp_sample(u[ci]) - midpoint) / chroma_range,
-            (clamp_sample(v[ci]) - midpoint) / chroma_range,
+            (clamp_sample(v[vi]) - midpoint) / chroma_range,
             matrix_coefficients,
             color_primaries,
             transfer_characteristics,
@@ -221,7 +239,11 @@ fn av1_yuv_highbd_to_rgba_core(
       } else {
         (r, g, b)
       }
-      out.set_pixel(xx, yy, to_byte(r), to_byte(g), to_byte(b), b'\xFF')
+      let offset = (yy * width + xx) * 4
+      out.data[offset] = to_byte(r)
+      out.data[offset + 1] = to_byte(g)
+      out.data[offset + 2] = to_byte(b)
+      out.data[offset + 3] = b'\xFF'
     }
   }
   Some(out)

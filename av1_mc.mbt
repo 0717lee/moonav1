@@ -89,6 +89,14 @@ fn av1_adjust_filter(interp : Int, size : Int) -> Int {
 }
 
 ///|
+/// Horizontal tap coefficients and clamped source columns, eight entries per
+/// output pixel. Both passes share this plan across intermediate rows.
+priv struct Av1McXPlan {
+  taps : Array[Int]
+  offsets : Array[Int]
+}
+
+///|
 /// Everything the kernel needs about one block's prediction. `x`/`y` are the
 /// block origin in the target plane's own units, and the motion vector is in
 /// eighth-pel of the *reference* frame.
@@ -207,24 +215,35 @@ fn av1_motion_compensate(request : Av1MotionRequest) -> Array[Int] {
     intermediate_height * request.width,
     0,
   )
+  let x_plan = Av1McXPlan::{
+    taps: Array::make(request.width * 8, 0),
+    offsets: Array::make(request.width * 8, 0),
+  }
+  for column in 0..<request.width {
+    let position = start_x + step_x * column
+    let phase = (position >> av1_subpel_phase_shift) & 15
+    let taps = av1_subpel_filters[filter_h][phase]
+    let base = position >> av1_scale_subpel_bits
+    for tap in 0..<8 {
+      let index = column * 8 + tap
+      x_plan.taps[index] = taps[tap]
+      x_plan.offsets[index] = av1_mc_clip(0, last_x, base + tap - 3)
+    }
+  }
   for row in 0..<intermediate_height {
     let source_y = av1_mc_clip(
       0,
       last_y,
       (start_y >> av1_scale_subpel_bits) + row - 3,
     )
+    let source_base = source_y * stride
     for column in 0..<request.width {
-      let position = start_x + step_x * column
-      let phase = (position >> av1_subpel_phase_shift) & 15
-      let taps = av1_subpel_filters[filter_h][phase]
+      let plan_base = column * 8
       let mut sum = 0
       for tap in 0..<8 {
-        let source_x = av1_mc_clip(
-          0,
-          last_x,
-          (position >> av1_scale_subpel_bits) + tap - 3,
-        )
-        sum = sum + taps[tap] * samples[source_y * stride + source_x]
+        let index = plan_base + tap
+        sum = sum + x_plan.taps[index] *
+          samples[source_base + x_plan.offsets[index]]
       }
       intermediate[row * request.width + column] = av1_mc_round2(sum, round0)
     }

@@ -193,24 +193,70 @@ fn av1_sgr_box_pass(
   // A and B carry a one-sample border: index (i+1)*(w+2) + (j+1).
   let a_arr : Array[Int] = Array::make((h + 2) * (w + 2), 0)
   let b_arr : Array[Int] = Array::make((h + 2) * (w + 2), 0)
+  let cols = w + 2
+  let rows = h + 2 + 2 * r
+  let horizontal_sum : Array[Int] = Array::make(rows * cols, 0)
+  let horizontal_sq : Array[Int] = Array::make(rows * cols, 0)
+  for row in 0..<rows {
+    let sy = y0 - 1 - r + row
+    let mut sum = 0
+    let mut sq = 0
+    for dx in -r..<(r + 1) {
+      let c = av1_restoration_source_sample(view, plane, x0 - 1 + dx, sy, stripe)
+      sum = sum + c
+      sq = sq + c * c
+    }
+    horizontal_sum[row * cols] = sum
+    horizontal_sq[row * cols] = sq
+    for col in 1..<cols {
+      let remove = av1_restoration_source_sample(
+        view,
+        plane,
+        x0 + col - r - 2,
+        sy,
+        stripe,
+      )
+      let add = av1_restoration_source_sample(
+        view,
+        plane,
+        x0 + col + r - 1,
+        sy,
+        stripe,
+      )
+      sum = sum + add - remove
+      sq = sq + add * add - remove * remove
+      horizontal_sum[row * cols + col] = sum
+      horizontal_sq[row * cols + col] = sq
+    }
+  }
+  let vertical_sum : Array[Int] = Array::make(cols, 0)
+  let vertical_sq : Array[Int] = Array::make(cols, 0)
+  for col in 0..<cols {
+    let mut sum = 0
+    let mut sq = 0
+    for row in 0..<(2 * r + 1) {
+      sum = sum + horizontal_sum[row * cols + col]
+      sq = sq + horizontal_sq[row * cols + col]
+    }
+    vertical_sum[col] = sum
+    vertical_sq[col] = sq
+  }
   for i in -1..<(h + 1) {
-    for j in -1..<(w + 1) {
-      let mut a = 0
-      let mut b = 0
-      for dy in -r..<(r + 1) {
-        for dx in -r..<(r + 1) {
-          let c = av1_restoration_source_sample(
-            view,
-            plane,
-            x0 + j + dx,
-            y0 + i + dy,
-            stripe,
-          )
-          a = a + c * c
-          b = b + c
-        }
+    if i >= 0 {
+      for col in 0..<cols {
+        let remove = i * cols + col
+        let add = (i + 2 * r + 1) * cols + col
+        vertical_sum[col] = vertical_sum[col] +
+          horizontal_sum[add] -
+          horizontal_sum[remove]
+        vertical_sq[col] = vertical_sq[col] +
+          horizontal_sq[add] -
+          horizontal_sq[remove]
       }
-      a = av1_lr_round_n(a, 2 * (bit_depth - 8))
+    }
+    for j in -1..<(w + 1) {
+      let a = av1_lr_round_n(vertical_sq[j + 1], 2 * (bit_depth - 8))
+      let b = vertical_sum[j + 1]
       let d = av1_lr_round_n(b, bit_depth - 8)
       let diff = a * n - d * d
       let p = if diff > 0 { diff } else { 0 }

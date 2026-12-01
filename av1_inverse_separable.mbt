@@ -50,8 +50,8 @@ fn av1_inverse_separable(
   let maximum = (1 << (col_clamp - 1)) - 1
   let rect_scale = width == 2 * height || height == 2 * width
   let temp = Array::make(width * height, 0)
+  let row = Array::make(width, 0)
   for y in 0..<height {
-    let row = Array::make(width, 0)
     for x in 0..<width {
       let value = input[y * width + x]
       row[x] = if rect_scale {
@@ -74,8 +74,8 @@ fn av1_inverse_separable(
     }
   }
   let output = Array::make(width * height, 0)
+  let col = Array::make(height, 0)
   for x in 0..<width {
-    let col = Array::make(height, 0)
     for y in 0..<height {
       col[y] = temp[y * width + x]
     }

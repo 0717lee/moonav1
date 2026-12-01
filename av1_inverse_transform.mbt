@@ -547,6 +547,14 @@ fn av1_sin128(angle : Int) -> Int {
 }
 
 ///|
+/// Full-period tables keep the butterfly's angle reduction out of the inner
+/// loops. The quarter-wave lookup above remains the source of truth.
+let av1_cos128_table : Array[Int] = Array::makei(256, av1_cos128)
+
+///|
+let av1_sin128_table : Array[Int] = Array::makei(256, av1_sin128)
+
+///|
 /// AV1 Round2(x,n): add half an ulp and arithmetic shift right.
 fn av1_round2(x : Int, n : Int) -> Int {
   if n == 0 {
@@ -601,9 +609,16 @@ fn av1_brev(bits : Int, value : Int) -> Int {
 }
 
 ///|
+/// Six-bit reversal covers every supported DCT width; smaller widths select
+/// the matching high bits without recomputing the permutation per row/column.
+let av1_brev6_table : Array[Int] = Array::makei(64, fn(value) {
+  av1_brev(6, value)
+})
+
+///|
 fn av1_bfly(t : Array[Int], a : Int, b : Int, angle : Int, flip : Int) -> Unit {
-  let ca = av1_cos128(angle)
-  let sa = av1_sin128(angle)
+  let ca = av1_cos128_table[angle & 255]
+  let sa = av1_sin128_table[angle & 255]
   let ta = t[a]
   let tb = t[b]
   if av1_transform_exact_double &&
@@ -673,10 +688,14 @@ fn av1_had(t : Array[Int], a0 : Int, b0 : Int, flip : Int, bits : Int) -> Unit {
 ///|
 /// In-place inverse DCT schedule for n=2..6 (length 4,8,16,32,64).
 fn av1_inverse_dct_in_place(t : Array[Int], n : Int, clamp_bits : Int) -> Unit {
-  let copy = t.copy()
   let count = 1 << n
   for i in 0..<count {
-    t[i] = copy[av1_brev(n, i)]
+    let reversed = av1_brev6_table[i << (6 - n)]
+    if i < reversed {
+      let value = t[i]
+      t[i] = t[reversed]
+      t[reversed] = value
+    }
   }
   if n == 6 {
     for i in 0..<16 {
@@ -1007,8 +1026,8 @@ pub fn av1_inverse_dct_2d(
     }
     return Some(out)
   }
+  let row : Array[Int] = Array::make(1 << logw, 0)
   for i in 0..<height {
-    let row : Array[Int] = Array::make(1 << logw, 0)
     for j in 0..<width {
       row[j] = dequant[i * width + j]
     }
@@ -1030,8 +1049,8 @@ pub fn av1_inverse_dct_2d(
   for i in 0..<out.length() {
     out[i] = av1_clip(lo, hi, out[i])
   }
+  let col : Array[Int] = Array::make(1 << logh, 0)
   for j in 0..<width {
-    let col : Array[Int] = Array::make(1 << logh, 0)
     for i in 0..<height {
       col[i] = out[i * width + j]
     }

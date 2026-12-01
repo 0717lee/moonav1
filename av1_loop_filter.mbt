@@ -168,6 +168,61 @@ fn av1_loop_filter_wide(
 /// performed here. The caller supplies an effective level; level0 is a no-op.
 /// Reference: pinned libaom 8e7b6a567df174d795479b92b4ac766d271add73,
 /// aom_dsp/loopfilter.c scalar 4/6/8/14 and highbd functions.
+fn av1_loop_filter_edge_into(
+  samples : Array[Int],
+  output : Array[Int],
+  filter_width : Int,
+  level : Int,
+  bit_depth : Int,
+  limit : Int,
+  scale : Int,
+  blimit : Int,
+  threshold : Int,
+  radius : Int,
+) -> Bool {
+  if level == 0 {
+    return false
+  }
+  let p0 = samples[6]
+  let q0 = samples[7]
+  if 2 * (p0 - q0).abs() + (samples[5] - samples[8]).abs() / 2 > blimit {
+    return false
+  }
+  for i in 1..<(radius + 1) {
+    if (samples[6 - i] - samples[7 - i]).abs() > limit ||
+      (samples[7 + i] - samples[6 + i]).abs() > limit {
+      return false
+    }
+  }
+  let mut flat = filter_width != 4
+  if flat {
+    for i in 1..<(radius + 1) {
+      if (samples[6 - i] - p0).abs() > scale ||
+        (samples[7 + i] - q0).abs() > scale {
+        flat = false
+      }
+    }
+  }
+  let mut flat2 = filter_width == 14
+  if flat2 {
+    for i in 4..<7 {
+      if (samples[6 - i] - p0).abs() > scale ||
+        (samples[7 + i] - q0).abs() > scale {
+        flat2 = false
+      }
+    }
+  }
+  if flat {
+    let width = if filter_width == 14 && !flat2 { 8 } else { filter_width }
+    av1_loop_filter_wide(samples, output, width)
+  } else {
+    av1_loop_filter_narrow(samples, output, threshold, bit_depth)
+  }
+  true
+}
+
+//|
+#warnings("-unused_value")
 fn av1_loop_filter_edge(
   samples : Array[Int],
   filter_width : Int,
@@ -197,17 +252,7 @@ fn av1_loop_filter_edge(
     }
   }
   let output = samples.copy()
-  if level == 0 {
-    return Some(output)
-  }
   let scale = 1 << (bit_depth - 8)
-  let limit = limit8 * scale
-  let blimit = blimit8 * scale
-  let p0 = samples[6]
-  let q0 = samples[7]
-  if 2 * (p0 - q0).abs() + (samples[5] - samples[8]).abs() / 2 > blimit {
-    return Some(output)
-  }
   let radius = if filter_width == 4 {
     1
   } else if filter_width == 6 {
@@ -215,35 +260,9 @@ fn av1_loop_filter_edge(
   } else {
     3
   }
-  for i in 1..<(radius + 1) {
-    if (samples[6 - i] - samples[7 - i]).abs() > limit ||
-      (samples[7 + i] - samples[6 + i]).abs() > limit {
-      return Some(output)
-    }
-  }
-  let mut flat = filter_width != 4
-  if flat {
-    for i in 1..<(radius + 1) {
-      if (samples[6 - i] - p0).abs() > scale ||
-        (samples[7 + i] - q0).abs() > scale {
-        flat = false
-      }
-    }
-  }
-  let mut flat2 = filter_width == 14
-  if flat2 {
-    for i in 4..<7 {
-      if (samples[6 - i] - p0).abs() > scale ||
-        (samples[7 + i] - q0).abs() > scale {
-        flat2 = false
-      }
-    }
-  }
-  if flat {
-    let width = if filter_width == 14 && !flat2 { 8 } else { filter_width }
-    av1_loop_filter_wide(samples, output, width)
-  } else {
-    av1_loop_filter_narrow(samples, output, threshold8 * scale, bit_depth)
-  }
+  ignore(av1_loop_filter_edge_into(
+    samples, output, filter_width, level, bit_depth,
+    limit8 * scale, scale, blimit8 * scale, threshold8 * scale, radius,
+  ))
   Some(output)
 }

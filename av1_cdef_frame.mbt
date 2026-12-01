@@ -8,60 +8,65 @@
 ///|
 /// Direction and directional variance for a validated complete luma 8x8 block.
 /// Samples normalize to eight bits before the weighted line-cost search.
-fn av1_cdef_find_direction(
+fn av1_cdef_find_direction_with_scratch(
   plane : Array[Int],
   stride : Int,
   x : Int,
   y : Int,
   bit_depth : Int,
+  div_table : Array[Int],
+  partial : Array[Int],
+  cost : Array[Int],
 ) -> (Int, Int) {
-  let partial : Array[Array[Int]] = []
-  for _ in 0..<8 {
-    partial.push(Array::make(15, 0))
+  for i in 0..<120 {
+    partial[i] = 0
   }
-  let cost = Array::make(8, 0)
-  let div_table = [0, 840, 420, 280, 210, 168, 140, 120, 105]
+  for i in 0..<8 {
+    cost[i] = 0
+  }
   let shift = bit_depth - 8
   for i in 0..<8 {
     for j in 0..<8 {
       let value = (plane[(y + i) * stride + x + j] >> shift) - 128
-      partial[0][i + j] += value
-      partial[1][i + j / 2] += value
-      partial[2][i] += value
-      partial[3][3 + i - j / 2] += value
-      partial[4][7 + i - j] += value
-      partial[5][3 - i / 2 + j] += value
-      partial[6][j] += value
-      partial[7][i / 2 + j] += value
+      partial[i + j] += value
+      partial[15 + i + j / 2] += value
+      partial[30 + i] += value
+      partial[45 + 3 + i - j / 2] += value
+      partial[60 + 7 + i - j] += value
+      partial[75 + 3 - i / 2 + j] += value
+      partial[90 + j] += value
+      partial[105 + i / 2 + j] += value
     }
   }
   for i in 0..<8 {
-    cost[2] += partial[2][i] * partial[2][i]
-    cost[6] += partial[6][i] * partial[6][i]
+    cost[2] += partial[30 + i] * partial[30 + i]
+    cost[6] += partial[90 + i] * partial[90 + i]
   }
   cost[2] *= div_table[8]
   cost[6] *= div_table[8]
   for i in 0..<7 {
     cost[0] += (
-        partial[0][i] * partial[0][i] + partial[0][14 - i] * partial[0][14 - i]
+        partial[i] * partial[i] + partial[14 - i] * partial[14 - i]
       ) *
       div_table[i + 1]
     cost[4] += (
-        partial[4][i] * partial[4][i] + partial[4][14 - i] * partial[4][14 - i]
+        partial[60 + i] * partial[60 + i] + partial[60 + 14 - i] * partial[60 + 14 - i]
       ) *
       div_table[i + 1]
   }
-  cost[0] += partial[0][7] * partial[0][7] * div_table[8]
-  cost[4] += partial[4][7] * partial[4][7] * div_table[8]
+  cost[0] += partial[7] * partial[7] * div_table[8]
+  cost[4] += partial[60 + 7] * partial[60 + 7] * div_table[8]
   for direction in [1, 3, 5, 7] {
+    let base = direction * 15
     for j in 0..<5 {
-      cost[direction] += partial[direction][3 + j] * partial[direction][3 + j]
+      let base = direction * 15
+      cost[direction] += partial[base + 3 + j] * partial[base + 3 + j]
     }
     cost[direction] *= div_table[8]
     for j in 0..<3 {
       cost[direction] += (
-          partial[direction][j] * partial[direction][j] +
-          partial[direction][10 - j] * partial[direction][10 - j]
+          partial[base + j] * partial[base + j] +
+          partial[base + 10 - j] * partial[base + 10 - j]
         ) *
         div_table[2 * j + 2]
     }
@@ -75,6 +80,22 @@ fn av1_cdef_find_direction(
     }
   }
   (best_direction, (best_cost - cost[(best_direction + 4) & 7]) >> 10)
+}
+
+///|
+#warnings("-unused_value")
+fn av1_cdef_find_direction(
+  plane : Array[Int],
+  stride : Int,
+  x : Int,
+  y : Int,
+  bit_depth : Int,
+) -> (Int, Int) {
+  av1_cdef_find_direction_with_scratch(
+    plane, stride, x, y, bit_depth,
+    [0, 840, 420, 280, 210, 168, 140, 120, 105],
+    Array::make(120, 0), Array::make(8, 0),
+  )
 }
 
 ///|
@@ -149,6 +170,9 @@ fn av1_cdef_filter_frame(
     }
   }
   let shift = bit_depth - 8
+  let partial = Array::make(120, 0)
+  let cost = Array::make(8, 0)
+  let div_table = [0, 840, 420, 280, 210, 168, 140, 120, 105]
   let y_params : Array[Av1CdefNativeParams] = []
   let uv_params : Array[Av1CdefNativeParams] = []
   let disabled : Av1CdefNativeParams = {
@@ -174,12 +198,15 @@ fn av1_cdef_filter_frame(
         }
         continue
       }
-      let (direction, variance) = av1_cdef_find_direction(
+      let (direction, variance) = av1_cdef_find_direction_with_scratch(
         planes[0],
         width,
         x,
         y,
         bit_depth,
+        div_table,
+        partial,
+        cost,
       )
       let primary_y = config.y_primary[index] << shift
       y_params.push({

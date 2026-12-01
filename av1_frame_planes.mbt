@@ -41,7 +41,6 @@ fn av1_frame_crop(frame : Av1FramePlanes, plane : Int) -> Array[Int] {
 ///|
 fn av1_frame_to_rgba(frame : Av1FramePlanes) -> Image? {
   if frame.planes.length() == 1 {
-    let samples = av1_frame_crop(frame, 0)
     let image = Image::new(frame.width, frame.height)
     let shift = frame.bit_depth - 8
     let black = if frame.full_range { 0 } else { 16 << shift }
@@ -50,25 +49,26 @@ fn av1_frame_to_rgba(frame : Av1FramePlanes) -> Image? {
     } else {
       219 << shift
     }
-    for i in 0..<samples.length() {
-      let gray = clamp_byte(((samples[i] - black) * 255 + range / 2) / range)
-      image.set_pixel(
-        i % frame.width,
-        i / frame.width,
-        gray,
-        gray,
-        gray,
-        b'\xFF',
-      )
+    let plane = frame.planes[0]
+    let stride = frame.coded_width
+    for y in 0..<frame.height {
+      for x in 0..<frame.width {
+        let gray = clamp_byte(((plane[y * stride + x] - black) * 255 + range / 2) / range)
+        let offset = (y * frame.width + x) * 4
+        image.data[offset] = gray
+        image.data[offset + 1] = gray
+        image.data[offset + 2] = gray
+        image.data[offset + 3] = b'\xFF'
+      }
     }
     return Some(image)
   }
-  av1_yuv_highbd_to_rgba(
+  av1_yuv_highbd_to_rgba_core(
     frame.width,
     frame.height,
-    av1_frame_crop(frame, 0),
-    av1_frame_crop(frame, 1),
-    av1_frame_crop(frame, 2),
+    frame.planes[0],
+    frame.planes[1],
+    frame.planes[2],
     frame.bit_depth,
     subsampling_x=frame.sub_x == 1,
     subsampling_y=frame.sub_y == 1,
@@ -76,6 +76,9 @@ fn av1_frame_to_rgba(frame : Av1FramePlanes) -> Image? {
     matrix_coefficients=frame.matrix_coefficients,
     color_primaries=frame.color_primaries,
     transfer_characteristics=frame.transfer_characteristics,
+    y_stride=frame.coded_width,
+    u_stride=frame.coded_width >> frame.sub_x,
+    v_stride=frame.coded_width >> frame.sub_x,
   )
 }
 
@@ -279,6 +282,7 @@ fn av1_decode_tile_planes(
     ) {
     return None
   }
+  let segmentation_enabled = segmentation.map(params => params.enabled).unwrap_or(false)
   let coded_lossless = av1_frame_coded_lossless(
     base_q_idx,
     quant_deltas,
@@ -371,8 +375,16 @@ fn av1_decode_tile_planes(
     }
   }
   let mi_cols = coded_width / 4
-  let segment_ids = Array::make(mi_cols * (coded_height / 4), 0)
-  let lf_deltas = Array::make(mi_cols * (coded_height / 4) * 4, 0)
+  let segment_ids = if segmentation_enabled || delta_lf_present {
+    Array::make(mi_cols * (coded_height / 4), 0)
+  } else {
+    []
+  }
+  let lf_deltas = if segmentation_enabled || delta_lf_present {
+    Array::make(mi_cols * (coded_height / 4) * 4, 0)
+  } else {
+    []
+  }
   let skips : Array[Int] = if cdef is Some(_) {
     Array::make(mi_cols * (coded_height / 4), 0)
   } else {
@@ -420,7 +432,8 @@ fn av1_decode_tile_planes(
     let tile_height = row_starts[tile.row + 1] - top
     let tile_cols4 = av1_partition_coded_extent(tile_width) / 4
     let tile_rows4 = av1_partition_coded_extent(tile_height) / 4
-    let previous_tile = if previous_seg_ids.length() == segment_ids.length() {
+    let previous_tile = if segmentation_enabled &&
+      previous_seg_ids.length() == segment_ids.length() {
       Array::makei(tile_cols4 * tile_rows4, i => {
         previous_seg_ids[(top / 4 + i / tile_cols4) * mi_cols +
         left / 4 +
@@ -517,7 +530,9 @@ fn av1_decode_tile_planes(
     for row in 0..<state.rows {
       for col in 0..<state.cols {
         let index = (top / 4 + row) * mi_cols + left / 4 + col
-        segment_ids[index] = state.seg_ids[row * state.cols + col]
+        if segmentation_enabled {
+          segment_ids[index] = state.seg_ids[row * state.cols + col]
+        }
         if delta_lf_present {
           for k in 0..<4 {
             lf_deltas[index * 4 + k] = state.lf_deltas[(row * state.cols + col) *
@@ -552,8 +567,10 @@ fn av1_decode_tile_planes(
     }
   }
   // Every active plane's unit grid must be fully covered; an unread
-  if segment_ids_out is Some(sink) {
-    sink.push(segment_ids)
+  if segmentation_enabled {
+    if segment_ids_out is Some(sink) {
+      sink.push(segment_ids)
+    }
   }
   // position means missing syntax, not a decoded-None unit.
   if lr_layout is Some(layout) {
@@ -587,13 +604,17 @@ fn av1_decode_tile_planes(
       sub_x~,
       sub_y~,
       field~,
-      block_map=Some({
-        cols: mi_cols,
-        rows: coded_height / 4,
-        segment_ids,
-        deltas: lf_deltas,
-        segmentation: segmentation.unwrap_or(av1_segmentation_empty()),
-      }),
+      block_map=if segmentation_enabled || delta_lf_present {
+        Some({
+          cols: mi_cols,
+          rows: coded_height / 4,
+          segment_ids,
+          deltas: lf_deltas,
+          segmentation: segmentation.unwrap_or(av1_segmentation_empty()),
+        })
+      } else {
+        None
+      },
     ) {
     return None
   }
@@ -877,7 +898,8 @@ fn av1_decode_parsed_frame_planes(
   }
   let cdfs_sink : Array[Av1FrameCdfs?] = []
   let segment_sink : Array[Array[Int]] = []
-  let previous_segments = if header.primary_ref_frame >= 0 &&
+  let previous_segments = if header.segmentation.enabled &&
+    header.primary_ref_frame >= 0 &&
     header.primary_ref_frame < av1_primary_ref_none {
     let slot = header.ref_frame_idx[header.primary_ref_frame]
     if state.valid[slot] &&
@@ -930,7 +952,11 @@ fn av1_decode_parsed_frame_planes(
       delta_lf_present=header.delta_lf_present,
       delta_lf_res=header.delta_lf_res,
       delta_lf_multi=header.delta_lf_multi,
-      segment_ids_out=Some(segment_sink),
+      segment_ids_out=if header.segmentation.enabled {
+        Some(segment_sink)
+      } else {
+        None
+      },
       cdfs=inherited,
       context_update_tile_id=header.context_update_tile_id,
       cdfs_out=Some(cdfs_sink),

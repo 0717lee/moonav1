@@ -91,33 +91,59 @@ fn av1_loop_filter_frame_segment(
   sharpness : Int,
   bit_depth : Int,
 ) -> Bool {
-  let radius = if filter_width == 4 {
-    2
-  } else if filter_width == 6 {
+  let footprint = if filter_width == 4 {
     3
-  } else if filter_width == 8 {
+  } else if filter_width == 6 {
     4
+  } else if filter_width == 8 {
+    5
   } else {
     7
   }
+  let (limit8, blimit8, threshold8) = match
+    av1_loop_filter_thresholds(level, sharpness) {
+    Some(value) => value
+    None => return false
+  }
+  let scale = 1 << (bit_depth - 8)
+  let radius = if filter_width == 4 {
+    1
+  } else if filter_width == 6 {
+    2
+  } else {
+    3
+  }
   let normal_step = if direction == 0 { 1 } else { stride }
   let along_step = if direction == 0 { stride } else { 1 }
+  let samples = Array::make(14, 0)
+  let output = Array::make(14, 0)
   for lane in 0..<4 {
     let origin = y * stride + x + lane * along_step
-    let samples = Array::make(14, 0)
-    for distance in (0 - radius)..<radius {
+    for distance in (0 - footprint)..<footprint {
       let index = origin + distance * normal_step
       if index < 0 || index >= pixels.length() {
         return false
       }
       samples[7 + distance] = pixels[index]
     }
-    let output = match
-      av1_loop_filter_edge(samples, filter_width, level, sharpness, bit_depth) {
-      Some(value) => value
-      None => return false
+    for i in 0..<14 {
+      output[i] = samples[i]
     }
-    for distance in (0 - radius)..<radius {
+    if !av1_loop_filter_edge_into(
+        samples,
+        output,
+        filter_width,
+        level,
+        bit_depth,
+        limit8 * scale,
+        scale,
+        blimit8 * scale,
+        threshold8 * scale,
+        radius,
+      ) {
+      continue
+    }
+    for distance in (0 - footprint)..<footprint {
       pixels[origin + distance * normal_step] = output[7 + distance]
     }
   }

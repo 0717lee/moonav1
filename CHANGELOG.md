@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.5 — 2026-12-01
+
+### Performance
+
+- Skip segment-id and delta-LF frame maps when both features are disabled.
+- Precompute motion-compensation horizontal tap/clamp plans across intermediate rows.
+- Reuse inverse-transform row/column scratch and static cosine, sine and bit-reversal tables.
+- Hoist CDEF block invariants and reuse direction-search scratch; skip zero-strength blocks.
+- Precompute loop-filter segment thresholds and reuse trusted 14-sample scratch.
+- Convert RGBA8 directly from padded planes into output storage without crop copies or per-pixel public setter validation.
+- Replace SGR box-window accumulation with separable horizontal/vertical sliding sums and squared sums.
+
+### Validation
+
+- Three-backend `moon check --deny-warn`: 0 warnings; 1645/1645 tests pass on
+  native, JavaScript and wasm-gc.
+- `moon info` reports no interface drift on all three targets.
+- Same-API alternating A/B retained the second-round decode gains and the
+  separable SGR statistics improvement; output hashes stayed identical.
+
 ## 0.2.4 — 2026-12-01
 
 ### Added
